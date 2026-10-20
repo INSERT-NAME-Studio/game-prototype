@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bm06nr7kv63kd"]
+
+[ext_resource type="Texture2D" uid="uid://cid3sar7uj6b7" path="res://Assets/MagishnShishn.png" id="1_bvbup"]
+
+[sub_resource type="Animation" id="Animation_bvbup"]
+resource_name = "Defeated"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/HeadPivot/Head:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(74, 115, 68, 65)]
+}
+
+[sub_resource type="Animation" id="Animation_giwux"]
+resource_name = "GetHit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/HeadPivot/Head:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(74, 115, 68, 65), Rect2(1, 115, 68, 65)]
+}
+
+[sub_resource type="Animation" id="Animation_mq41l"]
+resource_name = "Idle"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/HeadPivot/Head:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.75, 2.95),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Rect2(1, 115, 68, 65), Rect2(74, 115, 68, 65), Rect2(1, 115, 68, 65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/HeadPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [-0.08726646, 0.08726646]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/HeadPivot:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335, 1.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(0, -49.5), Vector2(1, -48.5)]
+}
+
+[sub_resource type="Animation" id="Animation_cdrqs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/HeadPivot/Head:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 115, 68, 65)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/HeadPivot:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/HeadPivot:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, -48.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1qsij"]
+_data = {
+&"Defeated": SubResource("Animation_bvbup"),
+&"GetHit": SubResource("Animation_giwux"),
+&"Idle": SubResource("Animation_mq41l"),
+&"RESET": SubResource("Animation_cdrqs")
+}
+
+[node name="MagishnShishnAnim" type="Node2D" unique_id=1659333275]
+
+[node name="Sprites" type="Node2D" parent="." unique_id=1371699812]
+
+[node name="Body" type="Sprite2D" parent="Sprites" unique_id=123914900]
+position = Vector2(0, -24.5)
+texture = ExtResource("1_bvbup")
+region_enabled = true
+region_rect = Rect2(3, 61, 64, 49)
+
+[node name="HeadPivot" type="Node2D" parent="Sprites" unique_id=1026206764]
+position = Vector2(1, -48.5)
+
+[node name="Head" type="Sprite2D" parent="Sprites/HeadPivot" unique_id=1142519548]
+position = Vector2(-1, -29)
+texture = ExtResource("1_bvbup")
+region_enabled = true
+region_rect = Rect2(1, 115, 68, 65)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2129742494]
+libraries/ = SubResource("AnimationLibrary_1qsij")
+autoplay = &"Idle"

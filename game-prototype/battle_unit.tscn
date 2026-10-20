@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://clq1f7jgblswi"]
+
+[ext_resource type="Script" uid="uid://ca1uvmf3vs15r" path="res://Combat/BattleUnit/BattleUnit.cs" id="1_7ruxa"]
+[ext_resource type="PackedScene" uid="uid://bktnmwaoljxvh" path="res://Combat/BattleUnit/job.tscn" id="1_nt87o"]
+[ext_resource type="Resource" uid="uid://c5do350mkh58p" path="res://Combat/BattleUnit/Job/Player.tres" id="2_2bjsg"]
+
+[sub_resource type="Animation" id="Animation_l8tl6"]
+resource_name = "Defeated"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.24115604, 0.24115604, 0.24115604, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yym03"]
+resource_name = "GetHit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333333, 0.26666668, 0.4333333, 0.56666666, 0.73333335, 0.8666667, 1),
+"transitions": PackedFloat32Array(1.5, 1.5, 1.5, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-5, 0), Vector2(5, 0), Vector2(-3, 0), Vector2(3, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_s4ke5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7ruxa"]
+_data = {
+&"Defeated": SubResource("Animation_l8tl6"),
+&"GetHit": SubResource("Animation_yym03"),
+&"RESET": SubResource("Animation_s4ke5")
+}
+
+[node name="BattleUnit" type="Marker2D" unique_id=1471383752]
+script = ExtResource("1_7ruxa")
+
+[node name="Skin" type="Marker2D" parent="." unique_id=925143082]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Skin" unique_id=1484358802]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_7ruxa")
+
+[node name="Job" parent="." unique_id=27113244 instance=ExtResource("1_nt87o")]
+_startingStats = ExtResource("2_2bjsg")
+
+[node name="TargetAnchor" type="Marker2D" parent="." unique_id=1320909836]

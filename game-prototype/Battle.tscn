@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://d34hhx8o2ugj"]
+
+[ext_resource type="Script" uid="uid://s7ydn40cb60" path="res://Scripts/Battle.cs" id="1_1046u"]
+[ext_resource type="PackedScene" uid="uid://c4frfql2yk67o" path="res://Enemy/magishn_shishn.tscn" id="1_lul25"]
+[ext_resource type="PackedScene" uid="uid://srdayp1sg6my" path="res://ui.tscn" id="1_u8cu3"]
+[ext_resource type="Script" uid="uid://345u7pnkdhj5" path="res://Scripts/Player.cs" id="3_pjn1s"]
+
+[node name="Battle" type="Node" unique_id=1734904364 node_paths=PackedStringArray("_player", "_magishnShishn", "_ui")]
+script = ExtResource("1_1046u")
+_player = NodePath("Game/Player")
+_magishnShishn = NodePath("Game/EnemySpawnPoint/MagishnShishn")
+_ui = NodePath("UI")
+
+[node name="Game" type="Node2D" parent="." unique_id=1726539054]
+
+[node name="EnemySpawnPoint" type="Marker2D" parent="Game" unique_id=163974267]
+position = Vector2(720, 641)
+scale = Vector2(5, 5)
+
+[node name="MagishnShishn" parent="Game/EnemySpawnPoint" unique_id=776255977 instance=ExtResource("1_lul25")]
+
+[node name="Player" type="Node2D" parent="Game" unique_id=971477071]
+position = Vector2(0, -2)
+script = ExtResource("3_pjn1s")
+AttackValue = 3
+
+[node name="UI" parent="." unique_id=1629314344 instance=ExtResource("1_u8cu3")]

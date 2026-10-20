@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://srdayp1sg6my"]
 
+[ext_resource type="Script" uid="uid://c21874k8jjbnw" path="res://Scripts/Ui.cs" id="1_fyqef"]
+[ext_resource type="Script" uid="uid://chmkax33i7hsu" path="res://Scripts/DialogWindow.cs" id="2_m6e0p"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_510pd"]
 bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0)
 border_width_left = 50
@@ -7,19 +10,33 @@ border_width_top = 50
 border_width_right = 50
 border_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lu41q"]
+bg_color = Color(0.12955844, 0.1295585, 0.12955838, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qgwe"]
 bg_color = Color(0.7058824, 0.12156863, 0.1254902, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mubrr"]
 bg_color = Color(0.73850816, 0.5766807, 0, 1)
 
-[node name="UI" type="Control" unique_id=1629314344]
+[node name="UI" type="Control" unique_id=1629314344 node_paths=PackedStringArray("DialogWindow", "Buttons", "AttackButton", "InteractButton", "ItemsButton", "FleeButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fyqef")
+DialogWindow = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow")
+Buttons = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons")
+AttackButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/AttackButton")
+InteractButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/InteractButton")
+ItemsButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/ItemsButton")
+FleeButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/FleeButton")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=145903443]
 layout_mode = 1
@@ -30,7 +47,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
-[node name="MarginContainer" type="Panel" parent="VBoxContainer" unique_id=1544479266]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=1618424636]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_510pd")
@@ -43,6 +60,28 @@ size_flags_stretch_ratio = 0.5
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ButtonsAndStats" unique_id=635568529]
 layout_mode = 2
 
+[node name="DialogWindow" type="MarginContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=1703866507]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("2_m6e0p")
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow" unique_id=1955349536]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_lu41q")
+
+[node name="Label" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer" unique_id=1379371768]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 42
+text = "Player attacked!"
+text_overrun_behavior = 1
+
 [node name="Buttons" type="GridContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=347868289]
 layout_mode = 2
 size_flags_vertical = 3
@@ -50,32 +89,40 @@ theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Button" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=646450036]
+[node name="AttackButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=646450036]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 10
+focus_neighbor_right = NodePath("../InteractButton")
+focus_neighbor_bottom = NodePath("../ItemsButton")
 text = "Attack"
 
-[node name="Button2" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=1992315909]
+[node name="InteractButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=1992315909]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 10
+focus_neighbor_left = NodePath("../AttackButton")
+focus_neighbor_bottom = NodePath("../FleeButton")
 text = "Interact"
 
-[node name="Button3" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=318647973]
+[node name="ItemsButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=318647973]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 2
+focus_neighbor_top = NodePath("../AttackButton")
+focus_neighbor_right = NodePath("../FleeButton")
 text = "Items"
 
-[node name="Button4" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=674703701]
+[node name="FleeButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=674703701]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 2
+focus_neighbor_left = NodePath("../ItemsButton")
+focus_neighbor_top = NodePath("../InteractButton")
 text = "Flee"
 
 [node name="Bars" type="HBoxContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=2123947950]
