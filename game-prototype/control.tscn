@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://srdayp1sg6my"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_510pd"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0)
+border_width_left = 50
+border_width_top = 50
+border_width_right = 50
+border_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qgwe"]
+bg_color = Color(0.7058824, 0.12156863, 0.1254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mubrr"]
+bg_color = Color(0.73850816, 0.5766807, 0, 1)
+
+[node name="UI" type="Control" unique_id=1629314344]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=145903443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="MarginContainer" type="Panel" parent="VBoxContainer" unique_id=1544479266]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_510pd")
+
+[node name="ButtonsAndStats" type="PanelContainer" parent="VBoxContainer" unique_id=975623525]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ButtonsAndStats" unique_id=635568529]
+layout_mode = 2
+
+[node name="Buttons" type="GridContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=347868289]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=646450036]
+custom_minimum_size = Vector2(450, 75)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 10
+text = "Attack"
+
+[node name="Button2" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=1992315909]
+custom_minimum_size = Vector2(450, 75)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 10
+text = "Interact"
+
+[node name="Button3" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=318647973]
+custom_minimum_size = Vector2(450, 75)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 2
+text = "Items"
+
+[node name="Button4" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=674703701]
+custom_minimum_size = Vector2(450, 75)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+text = "Flee"
+
+[node name="Bars" type="HBoxContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=2123947950]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 0
+
+[node name="HP" type="MarginContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars" unique_id=1886477455]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/HP" unique_id=1126865612]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/HP/HBoxContainer" unique_id=1191515288]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "HP"
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/HP/HBoxContainer" unique_id=1922591496]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_7qgwe")
+max_value = 20.0
+value = 20.0
+show_percentage = false
+
+[node name="Label2" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/HP/HBoxContainer/ProgressBar" unique_id=392393624]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -17.0
+offset_right = 32.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 24
+text = "20/20"
+
+[node name="EXP" type="MarginContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars" unique_id=240871689]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/EXP" unique_id=1965828409]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/EXP/HBoxContainer" unique_id=786833165]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/fill = SubResource("StyleBoxFlat_mubrr")
+fill_mode = 1
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/EXP/HBoxContainer/ProgressBar" unique_id=554407111]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = -17.0
+offset_right = 39.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "0/100"
+
+[node name="Label2" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/EXP/HBoxContainer" unique_id=1375418961]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 24
+text = "EXP"
