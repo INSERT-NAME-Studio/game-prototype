@@ -1,0 +1,94 @@
+using System;
+using Godot;
+
+namespace GamePrototype.Scripts;
+
+public partial class BattleRuler : Node2D
+{
+	[Signal]
+	public delegate void PlayerAttackFinishedEventHandler(int damageDealt);
+	
+	[Export] public Player Player;
+	[Export] public MagishnShishn MagishnShishn;
+
+	[Export] public AttackArea AttackArea;
+	
+	public override void _Ready()
+	{
+		PlayerAttackFinished += MagishnShishn.TakeDamage;
+
+		AttackArea.AttackMark.BodyEntered += (body) => 
+		{
+			if (body == AttackArea.AttackPointer)
+				AttackArea.AttackPointer.InsideAttackMark = true;
+		};
+		
+		AttackArea.AttackMark.BodyExited += (body) => 
+		{
+			if (body == AttackArea.AttackPointer)
+				AttackArea.AttackPointer.InsideAttackMark = false;
+		};
+		
+		AttackArea.AttackMark.PerfectStrikeArea.BodyEntered += (body) => 
+		{
+			if (body == AttackArea.AttackPointer)
+				AttackArea.AttackPointer.InsidePerfectStrikeArea = true;
+		};
+		
+		AttackArea.AttackMark.PerfectStrikeArea.BodyExited += (body) => 
+		{
+			if (body == AttackArea.AttackPointer)
+				AttackArea.AttackPointer.InsidePerfectStrikeArea = false;
+		};
+	}
+
+	// Called every frame. 'delta' is the elapsed time since the previous frame.
+	public override void _Process(double delta)
+	{
+		
+	}
+
+	public void PlayerAttack()
+	{
+		PositionAttackMarkAndPointer();
+		AttackArea.Visible = true;
+		
+		StartPlayerAttackMinigame();
+	}
+
+	private void PositionAttackMarkAndPointer()
+	{
+		Vector2 attackAreaStartingPosition = new Vector2((float)(GetViewport().GetVisibleRect().Size.X * 0.5),
+			(float)(GetViewport().GetVisibleRect().Size.Y * 0.21));
+		
+		Vector2 attackMarkStartingPosition = Vector2.Zero;
+
+		Vector2 attackPointerStartingPosition = new Vector2(0, -87);
+		
+		AttackArea.SetPosition(attackAreaStartingPosition);
+		AttackArea.AttackMark.SetPosition(attackMarkStartingPosition);
+		AttackArea.AttackPointer.SetPosition(attackPointerStartingPosition);
+	}
+
+	private void StartPlayerAttackMinigame()
+	{
+		int damageDealt = 0;
+
+		GetTree().CreateTimer(3.0).Timeout += () =>
+		{
+			GD.Print("Timer Finished");
+			
+			if (AttackArea.AttackPointer.InsidePerfectStrikeArea)
+			{
+				damageDealt = Player.AttackValue;
+				
+			}
+			else if (AttackArea.AttackPointer.InsideAttackMark && !AttackArea.AttackPointer.InsidePerfectStrikeArea)
+			{
+				damageDealt = (int)(Player.AttackValue * 0.75);
+			}
+			
+			EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
+		};
+	}
+}

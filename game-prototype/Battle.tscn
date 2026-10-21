@@ -1,27 +1,88 @@
 [gd_scene format=3 uid="uid://d34hhx8o2ugj"]
 
-[ext_resource type="Script" uid="uid://s7ydn40cb60" path="res://Scripts/Battle.cs" id="1_1046u"]
+[ext_resource type="Script" uid="uid://s7ydn40cb60" path="res://Scripts/UiAndLogicConnector.cs" id="1_1046u"]
 [ext_resource type="PackedScene" uid="uid://c4frfql2yk67o" path="res://Enemy/magishn_shishn.tscn" id="1_lul25"]
 [ext_resource type="PackedScene" uid="uid://srdayp1sg6my" path="res://ui.tscn" id="1_u8cu3"]
+[ext_resource type="Script" uid="uid://c0lamh2ive1u0" path="res://Scripts/BattleRuler.cs" id="2_yflgj"]
 [ext_resource type="Script" uid="uid://345u7pnkdhj5" path="res://Scripts/Player.cs" id="3_pjn1s"]
+[ext_resource type="Texture2D" uid="uid://ctxfkrs2ao643" path="res://Assets/Sprite-0001-export.png" id="3_w0ll1"]
+[ext_resource type="Script" uid="uid://cbhjdngmxdo0o" path="res://Scripts/AttackArea.cs" id="5_3hmwm"]
+[ext_resource type="Texture2D" uid="uid://dt3tkak58wokp" path="res://Assets/AttackMark.png" id="5_lrdw4"]
+[ext_resource type="Texture2D" uid="uid://cdn6ftbc2towy" path="res://Assets/AttackPointer.png" id="6_3hmwm"]
+[ext_resource type="Script" uid="uid://bg4ysm8pppo67" path="res://Scripts/AttackPointer.cs" id="7_83ubk"]
+[ext_resource type="Script" uid="uid://cxqbee7k3wqxt" path="res://Scripts/AttackMark.cs" id="7_0500f"]
 
-[node name="Battle" type="Node" unique_id=1734904364 node_paths=PackedStringArray("_player", "_magishnShishn", "_ui")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
+radius = 124.32619
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]
+radius = 21.023796
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4jevw"]
+radius = 6.0
+
+[node name="Battle" type="Node" unique_id=1734904364 node_paths=PackedStringArray("_battleRuler", "_ui")]
 script = ExtResource("1_1046u")
-_player = NodePath("Game/Player")
-_magishnShishn = NodePath("Game/EnemySpawnPoint/MagishnShishn")
+_battleRuler = NodePath("BattleRuller")
 _ui = NodePath("UI")
 
-[node name="Game" type="Node2D" parent="." unique_id=1726539054]
+[node name="BattleRuller" type="Node2D" parent="." unique_id=1726539054 node_paths=PackedStringArray("Player", "MagishnShishn", "AttackArea")]
+script = ExtResource("2_yflgj")
+Player = NodePath("Player")
+MagishnShishn = NodePath("EnemySpawnPoint/MagishnShishn")
+AttackArea = NodePath("AttackArea")
 
-[node name="EnemySpawnPoint" type="Marker2D" parent="Game" unique_id=163974267]
+[node name="Background" type="Sprite2D" parent="BattleRuller" unique_id=1068094485]
+position = Vector2(722.99994, 180)
+scale = Vector2(89.89, 67.504)
+texture = ExtResource("3_w0ll1")
+
+[node name="EnemySpawnPoint" type="Marker2D" parent="BattleRuller" unique_id=163974267]
 position = Vector2(720, 641)
 scale = Vector2(5, 5)
 
-[node name="MagishnShishn" parent="Game/EnemySpawnPoint" unique_id=776255977 instance=ExtResource("1_lul25")]
+[node name="MagishnShishn" parent="BattleRuller/EnemySpawnPoint" unique_id=776255977 instance=ExtResource("1_lul25")]
 
-[node name="Player" type="Node2D" parent="Game" unique_id=971477071]
+[node name="Player" type="Node2D" parent="BattleRuller" unique_id=971477071]
 position = Vector2(0, -2)
 script = ExtResource("3_pjn1s")
 AttackValue = 3
+
+[node name="AttackArea" type="Area2D" parent="BattleRuller" unique_id=442528262 node_paths=PackedStringArray("AttackMark", "AttackPointer", "CollisionShape")]
+position = Vector2(722, 328)
+script = ExtResource("5_3hmwm")
+AttackMark = NodePath("AttackMark")
+AttackPointer = NodePath("AttackPointer")
+CollisionShape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea" unique_id=958519613]
+shape = SubResource("CircleShape2D_lu41q")
+
+[node name="AttackMark" type="Area2D" parent="BattleRuller/AttackArea" unique_id=300808667 node_paths=PackedStringArray("PerfectStrikeArea")]
+script = ExtResource("7_0500f")
+PerfectStrikeArea = NodePath("PerfectStrikeArea")
+
+[node name="Sprite2D" type="Sprite2D" parent="BattleRuller/AttackArea/AttackMark" unique_id=849697610]
+scale = Vector2(2.545, 2.545)
+texture = ExtResource("5_lrdw4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea/AttackMark" unique_id=2071048440]
+shape = SubResource("CircleShape2D_io2q0")
+
+[node name="PerfectStrikeArea" type="Area2D" parent="BattleRuller/AttackArea/AttackMark" unique_id=48986748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea/AttackMark/PerfectStrikeArea" unique_id=4043529]
+shape = SubResource("CircleShape2D_4jevw")
+
+[node name="AttackPointer" type="CharacterBody2D" parent="BattleRuller/AttackArea" unique_id=1102148708]
+position = Vector2(0, -87)
+script = ExtResource("7_83ubk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea/AttackPointer" unique_id=1174476196]
+shape = SubResource("CircleShape2D_io2q0")
+
+[node name="Sprite2D" type="Sprite2D" parent="BattleRuller/AttackArea/AttackPointer" unique_id=1541699351]
+scale = Vector2(2.545, 2.545)
+texture = ExtResource("6_3hmwm")
 
 [node name="UI" parent="." unique_id=1629314344 instance=ExtResource("1_u8cu3")]

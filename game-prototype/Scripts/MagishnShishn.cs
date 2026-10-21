@@ -40,6 +40,11 @@ public partial class MagishnShishn : Node2D
 	public override void _Process(double delta)
 	{
 	}
+
+	public void OnPlayerAttack()
+	{
+		_genericAnimations.Play("PlayerAttackStarted");
+	}
 	
 	public void TakeDamage(int damage)
 	{
