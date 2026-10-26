@@ -72,23 +72,27 @@ public partial class BattleRuler : Node2D
 
 	private void StartPlayerAttackMinigame()
 	{
-		int damageDealt = 0;
+		var timer = GetTree().CreateTimer(3.0);
 
-		GetTree().CreateTimer(3.0).Timeout += () =>
+		timer.Timeout += OnAttackTimerTimeout;
+	}
+
+	private void OnAttackTimerTimeout()
+	{
+		int damageDealt = 0;
+		
+		GD.Print("Timer Finished");
+			
+		if (AttackArea.AttackPointer.InsidePerfectStrikeArea)
 		{
-			GD.Print("Timer Finished");
-			
-			if (AttackArea.AttackPointer.InsidePerfectStrikeArea)
-			{
-				damageDealt = Player.AttackValue;
+			damageDealt = Player.AttackValue;
 				
-			}
-			else if (AttackArea.AttackPointer.InsideAttackMark && !AttackArea.AttackPointer.InsidePerfectStrikeArea)
-			{
-				damageDealt = (int)(Player.AttackValue * 0.75);
-			}
+		}
+		else if (AttackArea.AttackPointer.InsideAttackMark && !AttackArea.AttackPointer.InsidePerfectStrikeArea)
+		{
+			damageDealt = (int)(Player.AttackValue * 0.75);
+		}
 			
-			EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
-		};
+		EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
 	}
 }

@@ -16,6 +16,8 @@ public partial class Ui : Control
 	public override void _Ready()
 	{
 		DialogWindow.DialogFinished += OnDialogFinished;
+
+		AttackButton.GrabFocus();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -35,5 +37,7 @@ public partial class Ui : Control
 	{
 		DialogWindow.Visible = false;
 		Buttons.Visible = true;
+		
+		AttackButton.GrabFocus();
 	}
 }

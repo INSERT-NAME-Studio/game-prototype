@@ -29,7 +29,14 @@ public partial class UiAndLogicConnector : Node
 	public void OnPlayerAttackFinished(int damageDealt)
 	{
 		_battleRuler.AttackArea.Visible = false;
-		_ui.ShowDialogWithText($"You deal {damageDealt} damage to MagishnShishn");
+		if (damageDealt <= 0)
+		{
+			_ui.ShowDialogWithText($"You have missed MagishnShishn");
+		}
+		else
+		{
+			_ui.ShowDialogWithText($"You deal {damageDealt} damage to MagishnShishn");
+		}
 	}
 
 	public async void OnEnemyDefeated()

@@ -48,6 +48,14 @@ public partial class MagishnShishn : Node2D
 	
 	public void TakeDamage(int damage)
 	{
+		_genericAnimations.Play("RESET");
+		_genericAnimations.Advance(0);
+
+		if (damage <= 0)
+		{
+			return;
+		}
+		
 		CurrentHealth -= damage;
 
 		GD.Print(_currentHealth);
