@@ -42,7 +42,7 @@ AttackValue = 3
 
 [node name="AttackArea" type="Area2D" parent="BattleRuller" unique_id=442528262 node_paths=PackedStringArray("AttackMark", "AttackPointer", "CollisionShape")]
 visible = false
-position = Vector2(722, 328)
+position = Vector2(722, 319)
 script = ExtResource("5_3hmwm")
 AttackMark = NodePath("AttackMark")
 AttackPointer = NodePath("AttackPointer")

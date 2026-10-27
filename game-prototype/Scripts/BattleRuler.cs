@@ -48,7 +48,7 @@ public partial class BattleRuler : Node2D
 		
 	}
 
-	public void PlayerAttack()
+	public void OnPlayerAttack()
 	{
 		PositionAttackMarkAndPointer();
 		AttackArea.Visible = true;

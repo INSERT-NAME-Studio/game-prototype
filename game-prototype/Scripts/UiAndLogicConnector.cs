@@ -23,13 +23,14 @@ public partial class UiAndLogicConnector : Node
 	
 	public void OnAttackButtonPressed()
 	{
-		_ui.SetUiButtonsDisabled(true);
-		_battleRuler.PlayerAttack();
+		_ui.OnPlayerAttack();
+		_battleRuler.OnPlayerAttack();
 	}
 
 	public void OnPlayerAttackFinished(int damageDealt)
 	{
-		_battleRuler.AttackArea.Visible = false;
+		_ui.TimeLeftBar.SetVisible(false);
+		_battleRuler.AttackArea.SetVisible(false);
 
 		switch (damageDealt)
 		{

@@ -7,6 +7,8 @@ public partial class Ui : Control
 	[Export] public DialogWindow DialogWindow { get; set; }
 	[Export] public GridContainer Buttons{ get; set; }
 	
+	[Export] public TimeLeftBar TimeLeftBar { get; set; }
+	
 	[Export] public Button AttackButton{ get; set; }
 	[Export] public Button InteractButton{ get; set; }
 	[Export] public Button ItemsButton{ get; set; }
@@ -25,6 +27,12 @@ public partial class Ui : Control
 	{
 	}
 
+	public void OnPlayerAttack()
+	{
+		SetUiButtonsDisabled(true);
+		TimeLeftBar.OnPlayerAttack();
+	}
+
 	public void SetUiButtonsDisabled(bool isDisabled)
 	{
 		foreach (Node node in GetTree().GetNodesInGroup("UiButtons"))
@@ -41,7 +49,7 @@ public partial class Ui : Control
 			}
 		}
 	}
-
+	
 	public void ShowDialogWithText(string text)
 	{
 		Buttons.Visible = false;
