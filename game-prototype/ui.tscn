@@ -89,7 +89,7 @@ theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="AttackButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=646450036]
+[node name="AttackButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=646450036 groups=["UiButtons"]]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 10
@@ -98,7 +98,7 @@ focus_neighbor_right = NodePath("../InteractButton")
 focus_neighbor_bottom = NodePath("../ItemsButton")
 text = "Attack"
 
-[node name="InteractButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=1992315909]
+[node name="InteractButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=1992315909 groups=["UiButtons"]]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 2
@@ -107,7 +107,7 @@ focus_neighbor_left = NodePath("../AttackButton")
 focus_neighbor_bottom = NodePath("../FleeButton")
 text = "Interact"
 
-[node name="ItemsButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=318647973]
+[node name="ItemsButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=318647973 groups=["UiButtons"]]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 10
@@ -116,7 +116,7 @@ focus_neighbor_top = NodePath("../AttackButton")
 focus_neighbor_right = NodePath("../FleeButton")
 text = "Items"
 
-[node name="FleeButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=674703701]
+[node name="FleeButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=674703701 groups=["UiButtons"]]
 custom_minimum_size = Vector2(450, 75)
 layout_mode = 2
 size_flags_horizontal = 2

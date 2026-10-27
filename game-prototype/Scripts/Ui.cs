@@ -1,16 +1,16 @@
 using Godot;
 
-namespace GamePrototype;
+namespace GamePrototype.Scripts;
 
 public partial class Ui : Control
 {
-	[Export] public DialogWindow DialogWindow;
-	[Export] private GridContainer Buttons;
+	[Export] public DialogWindow DialogWindow { get; set; }
+	[Export] public GridContainer Buttons{ get; set; }
 	
-	[Export] public Button AttackButton;
-	[Export] public Button InteractButton;
-	[Export] public Button ItemsButton;
-	[Export] public Button FleeButton;
+	[Export] public Button AttackButton{ get; set; }
+	[Export] public Button InteractButton{ get; set; }
+	[Export] public Button ItemsButton{ get; set; }
+	[Export] public Button FleeButton{ get; set; }
 	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -23,6 +23,23 @@ public partial class Ui : Control
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+	}
+
+	public void SetUiButtonsDisabled(bool isDisabled)
+	{
+		foreach (Node node in GetTree().GetNodesInGroup("UiButtons"))
+		{
+			if (node is not Button button)
+			{
+				continue;
+			}
+			
+			button.SetDisabled(isDisabled);
+			if (button.HasFocus())
+			{
+				button.ReleaseFocus();
+			}
+		}
 	}
 
 	public void ShowDialogWithText(string text)

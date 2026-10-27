@@ -7,19 +7,11 @@
 [ext_resource type="Script" uid="uid://345u7pnkdhj5" path="res://Scripts/Player.cs" id="3_pjn1s"]
 [ext_resource type="Texture2D" uid="uid://ctxfkrs2ao643" path="res://Assets/Sprite-0001-export.png" id="3_w0ll1"]
 [ext_resource type="Script" uid="uid://cbhjdngmxdo0o" path="res://Scripts/AttackArea.cs" id="5_3hmwm"]
-[ext_resource type="Texture2D" uid="uid://dt3tkak58wokp" path="res://Assets/AttackMark.png" id="5_lrdw4"]
-[ext_resource type="Texture2D" uid="uid://cdn6ftbc2towy" path="res://Assets/AttackPointer.png" id="6_3hmwm"]
-[ext_resource type="Script" uid="uid://bg4ysm8pppo67" path="res://Scripts/AttackPointer.cs" id="7_83ubk"]
-[ext_resource type="Script" uid="uid://cxqbee7k3wqxt" path="res://Scripts/AttackMark.cs" id="7_0500f"]
+[ext_resource type="PackedScene" uid="uid://dr4jxc3gsog8p" path="res://AttackMark.tscn" id="7_w0ll1"]
+[ext_resource type="PackedScene" uid="uid://b3blrqbykht8y" path="res://AttackPointer.tscn" id="8_83ubk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
-radius = 124.32619
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]
-radius = 21.023796
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_4jevw"]
-radius = 6.0
+radius = 120.0
 
 [node name="Battle" type="Node" unique_id=1734904364 node_paths=PackedStringArray("_battleRuler", "_ui")]
 script = ExtResource("1_1046u")
@@ -59,31 +51,9 @@ CollisionShape = NodePath("CollisionShape2D")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea" unique_id=958519613]
 shape = SubResource("CircleShape2D_lu41q")
 
-[node name="AttackMark" type="Area2D" parent="BattleRuller/AttackArea" unique_id=300808667 node_paths=PackedStringArray("PerfectStrikeArea")]
-script = ExtResource("7_0500f")
-PerfectStrikeArea = NodePath("PerfectStrikeArea")
+[node name="AttackMark" parent="BattleRuller/AttackArea" unique_id=2051472356 instance=ExtResource("7_w0ll1")]
 
-[node name="Sprite2D" type="Sprite2D" parent="BattleRuller/AttackArea/AttackMark" unique_id=849697610]
-scale = Vector2(2.545, 2.545)
-texture = ExtResource("5_lrdw4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea/AttackMark" unique_id=2071048440]
-shape = SubResource("CircleShape2D_io2q0")
-
-[node name="PerfectStrikeArea" type="Area2D" parent="BattleRuller/AttackArea/AttackMark" unique_id=48986748]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea/AttackMark/PerfectStrikeArea" unique_id=4043529]
-shape = SubResource("CircleShape2D_4jevw")
-
-[node name="AttackPointer" type="CharacterBody2D" parent="BattleRuller/AttackArea" unique_id=1102148708]
-position = Vector2(0, -87)
-script = ExtResource("7_83ubk")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea/AttackPointer" unique_id=1174476196]
-shape = SubResource("CircleShape2D_io2q0")
-
-[node name="Sprite2D" type="Sprite2D" parent="BattleRuller/AttackArea/AttackPointer" unique_id=1541699351]
-scale = Vector2(2.545, 2.545)
-texture = ExtResource("6_3hmwm")
+[node name="AttackPointer" parent="BattleRuller/AttackArea" unique_id=709626723 instance=ExtResource("8_83ubk")]
+position = Vector2(0, -120)
 
 [node name="UI" parent="." unique_id=1629314344 instance=ExtResource("1_u8cu3")]

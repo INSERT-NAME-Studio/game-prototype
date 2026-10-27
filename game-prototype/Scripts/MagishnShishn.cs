@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 namespace GamePrototype;
@@ -12,6 +13,9 @@ public partial class MagishnShishn : Node2D
 	
 	[Export] private AnimationPlayer _genericAnimations;
 	[Export] private AnimationPlayer _specificAnimations;
+	
+	[Export] public ProgressBar HpProgressBar { get; set; }
+	private Tween _hpProgressBarTween;
 
 	public int CurrentHealth
 	{
@@ -21,14 +25,7 @@ public partial class MagishnShishn : Node2D
 		}
 		set
 		{
-			if (value <= 0)
-			{
-				GetDefeated();
-				_currentHealth = 0;
-				return;
-			}
-			
-			_currentHealth = value;
+			SetCurrentHealth(value);
 		}
 	}
 
@@ -77,5 +74,27 @@ public partial class MagishnShishn : Node2D
 		_specificAnimations.Play("Defeated");
 
 		EmitSignal(SignalName.EnemyDefeated);
+	}
+
+	public void SetCurrentHealth(int health)
+	{
+		if (health <= 0)
+		{
+			GetDefeated();
+			
+			_currentHealth = 0;
+			UpdateHealthBar(0);
+			
+			return;
+		}
+			
+		_currentHealth = health;
+		UpdateHealthBar(_currentHealth);
+	}
+
+	private void UpdateHealthBar(int health)
+	{
+		_hpProgressBarTween = CreateTween();
+		_hpProgressBarTween.TweenProperty(HpProgressBar, "value", health, 0.5);
 	}
 }

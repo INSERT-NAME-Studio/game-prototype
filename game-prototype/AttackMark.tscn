@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dr4jxc3gsog8p"]
+
+[ext_resource type="Script" uid="uid://cxqbee7k3wqxt" path="res://Scripts/AttackMark.cs" id="1_fcpup"]
+[ext_resource type="Texture2D" uid="uid://dt3tkak58wokp" path="res://Assets/AttackMark.png" id="2_10bv2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]
+radius = 21.095022
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4jevw"]
+radius = 5.0990195
+
+[node name="AttackMark" type="Area2D" unique_id=2051472356 node_paths=PackedStringArray("PerfectStrikeArea")]
+script = ExtResource("1_fcpup")
+PerfectStrikeArea = NodePath("PerfectStrikeArea")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1042489293]
+scale = Vector2(2.545, 2.545)
+texture = ExtResource("2_10bv2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1300317519]
+shape = SubResource("CircleShape2D_io2q0")
+
+[node name="PerfectStrikeArea" type="Area2D" parent="." unique_id=1108717155]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PerfectStrikeArea" unique_id=793673301]
+shape = SubResource("CircleShape2D_4jevw")

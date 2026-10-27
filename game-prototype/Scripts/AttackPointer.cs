@@ -5,8 +5,32 @@ namespace GamePrototype.Scripts;
 public partial class AttackPointer : CharacterBody2D
 {
 	public const float Speed = 300.0f;
-	public bool InsideAttackMark = false;
-	public bool InsidePerfectStrikeArea = false;
+
+	private bool _isInsideAttackMark = false;
+	public bool IsInsideAttackMark
+	{
+		get
+		{
+			return _isInsideAttackMark;
+		}
+		set
+		{
+			SetIsInsideAttackMark(value);
+		}
+	}
+
+	private bool _isInsidePerfectStrikeArea = false;
+	public bool IsInsidePerfectStrikeArea
+	{
+		get
+		{
+			return _isInsidePerfectStrikeArea;
+		}
+		set
+		{
+			SetIsInsidePerfectStrikeArea(value);
+		}
+	}
 
 	public override void _Ready()
 	{
@@ -33,5 +57,15 @@ public partial class AttackPointer : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
+	}
+
+	public void SetIsInsideAttackMark(bool value)
+	{
+		_isInsideAttackMark = value;
+	}
+
+	public void SetIsInsidePerfectStrikeArea(bool value)
+	{
+		_isInsidePerfectStrikeArea = value;
 	}
 }

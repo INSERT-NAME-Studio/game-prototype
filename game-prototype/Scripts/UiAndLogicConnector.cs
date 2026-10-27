@@ -23,20 +23,25 @@ public partial class UiAndLogicConnector : Node
 	
 	public void OnAttackButtonPressed()
 	{
+		_ui.SetUiButtonsDisabled(true);
 		_battleRuler.PlayerAttack();
 	}
 
 	public void OnPlayerAttackFinished(int damageDealt)
 	{
 		_battleRuler.AttackArea.Visible = false;
-		if (damageDealt <= 0)
+
+		switch (damageDealt)
 		{
-			_ui.ShowDialogWithText($"You have missed MagishnShishn");
+			case <= 0:
+				_ui.ShowDialogWithText($"You have missed MagishnShishn");
+				break;
+			default:
+				_ui.ShowDialogWithText($"You deal {damageDealt} damage to MagishnShishn");
+				break;
 		}
-		else
-		{
-			_ui.ShowDialogWithText($"You deal {damageDealt} damage to MagishnShishn");
-		}
+		
+		_ui.SetUiButtonsDisabled(false);
 	}
 
 	public async void OnEnemyDefeated()

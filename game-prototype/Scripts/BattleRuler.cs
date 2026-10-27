@@ -20,25 +20,25 @@ public partial class BattleRuler : Node2D
 		AttackArea.AttackMark.BodyEntered += (body) => 
 		{
 			if (body == AttackArea.AttackPointer)
-				AttackArea.AttackPointer.InsideAttackMark = true;
+				AttackArea.AttackPointer.SetIsInsideAttackMark(true);
 		};
 		
 		AttackArea.AttackMark.BodyExited += (body) => 
 		{
 			if (body == AttackArea.AttackPointer)
-				AttackArea.AttackPointer.InsideAttackMark = false;
+				AttackArea.AttackPointer.SetIsInsideAttackMark(false);
 		};
 		
 		AttackArea.AttackMark.PerfectStrikeArea.BodyEntered += (body) => 
 		{
 			if (body == AttackArea.AttackPointer)
-				AttackArea.AttackPointer.InsidePerfectStrikeArea = true;
+				AttackArea.AttackPointer.SetIsInsidePerfectStrikeArea(true);
 		};
 		
 		AttackArea.AttackMark.PerfectStrikeArea.BodyExited += (body) => 
 		{
 			if (body == AttackArea.AttackPointer)
-				AttackArea.AttackPointer.InsidePerfectStrikeArea = false;
+				AttackArea.AttackPointer.SetIsInsidePerfectStrikeArea(false);
 		};
 	}
 
@@ -83,12 +83,12 @@ public partial class BattleRuler : Node2D
 		
 		GD.Print("Timer Finished");
 			
-		if (AttackArea.AttackPointer.InsidePerfectStrikeArea)
+		if (AttackArea.AttackPointer.IsInsidePerfectStrikeArea)
 		{
 			damageDealt = Player.AttackValue;
 				
 		}
-		else if (AttackArea.AttackPointer.InsideAttackMark && !AttackArea.AttackPointer.InsidePerfectStrikeArea)
+		else if (AttackArea.AttackPointer.IsInsideAttackMark && !AttackArea.AttackPointer.IsInsidePerfectStrikeArea)
 		{
 			damageDealt = (int)(Player.AttackValue * 0.75);
 		}
