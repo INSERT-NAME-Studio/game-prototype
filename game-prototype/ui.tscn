@@ -17,11 +17,35 @@ border_width_top = 10
 border_width_right = 10
 border_width_bottom = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pkwet"]
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+corner_radius_top_left = 60
+corner_radius_bottom_right = 60
+corner_detail = 1
+anti_aliasing = false
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qgwe"]
-bg_color = Color(0.7058824, 0.12156863, 0.1254902, 1)
+bg_color = Color(0.8862745, 0.26666668, 0.3529412, 1)
+border_color = Color(0.50980395, 0.10980392, 0.0627451, 1)
+corner_radius_top_left = 60
+corner_radius_bottom_right = 60
+corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b6c66"]
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+corner_radius_top_right = 60
+corner_radius_bottom_left = 60
+corner_detail = 1
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mubrr"]
 bg_color = Color(0.73850816, 0.5766807, 0, 1)
+border_color = Color(0.43893057, 0.43898645, 0.053909756, 1)
+corner_radius_top_right = 60
+corner_radius_bottom_left = 60
+corner_detail = 1
+anti_aliasing = false
 
 [node name="UI" type="Control" unique_id=1629314344 node_paths=PackedStringArray("DialogWindow", "Buttons", "AttackButton", "InteractButton", "ItemsButton", "FleeButton")]
 layout_mode = 3
@@ -144,16 +168,18 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/HP/HBoxContainer" unique_id=1191515288]
+[node name="HpLabel" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/HP/HBoxContainer" unique_id=1191515288]
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "HP"
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/HP/HBoxContainer" unique_id=1922591496]
+clip_children = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_pkwet")
 theme_override_styles/fill = SubResource("StyleBoxFlat_7qgwe")
 max_value = 20.0
 value = 20.0
@@ -173,7 +199,7 @@ offset_bottom = 17.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 8
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "20/20"
 
 [node name="EXP" type="MarginContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars" unique_id=240871689]
@@ -190,9 +216,11 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/EXP/HBoxContainer" unique_id=786833165]
+clip_children = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_b6c66")
 theme_override_styles/fill = SubResource("StyleBoxFlat_mubrr")
 fill_mode = 1
 show_percentage = false
@@ -211,11 +239,11 @@ offset_bottom = 17.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "0/100"
 
-[node name="Label2" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/EXP/HBoxContainer" unique_id=1375418961]
+[node name="ExpLabel" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Bars/EXP/HBoxContainer" unique_id=1375418961]
 layout_mode = 2
 size_flags_horizontal = 8
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 32
 text = "EXP"

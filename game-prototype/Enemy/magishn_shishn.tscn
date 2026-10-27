@@ -95,7 +95,7 @@ expand_margin_bottom = 5.0
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_io2q0"]
-bg_color = Color(0.8876496, 0.26673582, 0.35198516, 1)
+bg_color = Color(0.8862745, 0.26666668, 0.3529412, 1)
 border_width_left = 2
 border_color = Color(0.5117516, 0.10885575, 0.06312372, 1)
 corner_radius_top_right = 6
