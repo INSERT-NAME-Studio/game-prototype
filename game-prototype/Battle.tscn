@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c0lamh2ive1u0" path="res://Scripts/BattleRuler.cs" id="2_yflgj"]
 [ext_resource type="Script" uid="uid://345u7pnkdhj5" path="res://Scripts/Player.cs" id="3_pjn1s"]
 [ext_resource type="Texture2D" uid="uid://ctxfkrs2ao643" path="res://Assets/Sprite-0001-export.png" id="3_w0ll1"]
+[ext_resource type="Script" uid="uid://frdg8d5pm6i0" path="res://Scripts/EnemySpawnPoint.cs" id="4_w0ll1"]
 [ext_resource type="Script" uid="uid://cbhjdngmxdo0o" path="res://Scripts/AttackArea.cs" id="5_3hmwm"]
 [ext_resource type="PackedScene" uid="uid://dr4jxc3gsog8p" path="res://AttackMark.tscn" id="7_w0ll1"]
 [ext_resource type="PackedScene" uid="uid://b3blrqbykht8y" path="res://AttackPointer.tscn" id="8_83ubk"]
@@ -21,7 +22,7 @@ _ui = NodePath("UI")
 [node name="BattleRuller" type="Node2D" parent="." unique_id=1726539054 node_paths=PackedStringArray("Player", "MagishnShishn", "AttackArea")]
 script = ExtResource("2_yflgj")
 Player = NodePath("Player")
-MagishnShishn = NodePath("EnemySpawnPoint/MagishnShishn")
+MagishnShishn = NodePath("Node/FirstEnemySpawnPoint/MagishnShishn")
 AttackArea = NodePath("AttackArea")
 
 [node name="Background" type="Sprite2D" parent="BattleRuller" unique_id=1068094485]
@@ -29,11 +30,32 @@ position = Vector2(722.99994, 180)
 scale = Vector2(89.89, 67.504)
 texture = ExtResource("3_w0ll1")
 
-[node name="EnemySpawnPoint" type="Marker2D" parent="BattleRuller" unique_id=163974267]
+[node name="Node" type="Node2D" parent="BattleRuller" unique_id=1986115885]
+
+[node name="FirstEnemySpawnPoint" type="Marker2D" parent="BattleRuller/Node" unique_id=163974267 node_paths=PackedStringArray("Enemy")]
 position = Vector2(720, 641)
 scale = Vector2(5, 5)
+script = ExtResource("4_w0ll1")
+Enemy = NodePath("MagishnShishn")
 
-[node name="MagishnShishn" parent="BattleRuller/EnemySpawnPoint" unique_id=776255977 instance=ExtResource("1_lul25")]
+[node name="MagishnShishn" parent="BattleRuller/Node/FirstEnemySpawnPoint" unique_id=776255977 instance=ExtResource("1_lul25")]
+
+[node name="SecondEnemySpawnPoint" type="Marker2D" parent="BattleRuller/Node" unique_id=289462139 node_paths=PackedStringArray("Enemy")]
+position = Vector2(299, 570)
+scale = Vector2(3, 3)
+script = ExtResource("4_w0ll1")
+Enemy = NodePath("MagishnShishn")
+
+[node name="MagishnShishn" parent="BattleRuller/Node/SecondEnemySpawnPoint" unique_id=946494519 instance=ExtResource("1_lul25")]
+
+[node name="ThirdEnemySpawnPoint" type="Marker2D" parent="BattleRuller/Node" unique_id=1814497147 node_paths=PackedStringArray("Enemy")]
+position = Vector2(1161, 228)
+rotation = -3.1415925
+scale = Vector2(3, 3)
+script = ExtResource("4_w0ll1")
+Enemy = NodePath("MagishnShishn")
+
+[node name="MagishnShishn" parent="BattleRuller/Node/ThirdEnemySpawnPoint" unique_id=715359587 instance=ExtResource("1_lul25")]
 
 [node name="Player" type="Node2D" parent="BattleRuller" unique_id=971477071]
 position = Vector2(0, -2)

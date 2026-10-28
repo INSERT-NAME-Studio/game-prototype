@@ -19,7 +19,7 @@ public partial class UiAndLogicConnector : Node
 	public void OnAttackButtonPressed()
 	{
 		_ui.OnPlayerAttack();
-		_battleRuler.OnPlayerAttack();
+		_battleRuler.OnAttackButtonPressed();
 	}
 
 	public void OnPlayerAttackFinished(int damageDealt)
