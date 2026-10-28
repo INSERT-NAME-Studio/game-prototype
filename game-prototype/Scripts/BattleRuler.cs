@@ -13,8 +13,19 @@ public partial class BattleRuler : Node2D
 
 	[Export] public AttackArea AttackArea;
 	
+	private Timer _playerAttackTimer;
+	private bool _attacking;
+	
 	public override void _Ready()
 	{
+		_playerAttackTimer = new Timer
+		{
+			WaitTime = 3.0,
+			OneShot = true
+		};
+		_playerAttackTimer.Timeout += OnAttackTimerTimeout;
+		AddChild(_playerAttackTimer);
+		
 		PlayerAttackFinished += MagishnShishn.TakeDamage;
 
 		AttackArea.AttackMark.BodyEntered += (body) => 
@@ -42,12 +53,6 @@ public partial class BattleRuler : Node2D
 		};
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-		
-	}
-
 	public void OnPlayerAttack()
 	{
 		PositionAttackMarkAndPointer();
@@ -72,17 +77,22 @@ public partial class BattleRuler : Node2D
 
 	private void StartPlayerAttackMinigame()
 	{
-		var timer = GetTree().CreateTimer(3.0);
-
-		timer.Timeout += OnAttackTimerTimeout;
+		_playerAttackTimer.Start();
+		_attacking = true;
 	}
 
 	private void OnAttackTimerTimeout()
 	{
+		_attacking = false;
+		int damageDealt = CalculatePlayerDamageDealt();
+		
+		EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
+	}
+
+	private int CalculatePlayerDamageDealt()
+	{
 		int damageDealt = 0;
 		
-		GD.Print("Timer Finished");
-			
 		if (AttackArea.AttackPointer.IsInsidePerfectStrikeArea)
 		{
 			damageDealt = Player.AttackValue;
@@ -92,7 +102,23 @@ public partial class BattleRuler : Node2D
 		{
 			damageDealt = (int)(Player.AttackValue * 0.75);
 		}
+
+		return damageDealt;
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (!_attacking)
+		{
+			return;
+		}
+		
+		if (@event.IsActionPressed("ConfirmAttack"))
+		{
+			GetViewport().SetInputAsHandled();
 			
-		EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
+			_playerAttackTimer.Stop();
+			OnAttackTimerTimeout();
+		}
 	}
 }

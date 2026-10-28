@@ -19,15 +19,17 @@ public partial class TimeLeftBar : ProgressBar
 
 	public void OnPlayerAttack()
 	{
-		int timerLength = 3;
-		var timer = GetTree().CreateTimer(timerLength);
+		if (_timeLeftBarTween != null && _timeLeftBarTween.IsRunning())
+		{
+			_timeLeftBarTween.Kill();
+		}
 		
+		Value = MaxValue;
 		BarText.Text = "Time left";
-		this.Value = this.MaxValue;
 		
 		SetVisible(true);
 		
 		_timeLeftBarTween = CreateTween();
-		_timeLeftBarTween.TweenProperty(this, "value", 0, 3);
+		_timeLeftBarTween.TweenProperty(this, Range.PropertyName.Value.ToString(), 0.0f, 3.0f);
 	}
 }

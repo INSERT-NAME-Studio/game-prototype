@@ -39,8 +39,8 @@ public partial class DialogWindow : MarginContainer
 		{
 			return;
 		}
-		
-		bool buttonPressed = @event is InputEventKey {Pressed: true, Echo: false};
+
+		bool buttonPressed = @event.IsActionPressed("ui_accept") || @event.IsActionPressed("ui_cancel");
 
 		if (buttonPressed)
 		{
