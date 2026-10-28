@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b3blrqbykht8y"]
 
 [ext_resource type="Script" uid="uid://bg4ysm8pppo67" path="res://Scripts/AttackPointer.cs" id="1_rcku6"]
-[ext_resource type="Texture2D" uid="uid://cdn6ftbc2towy" path="res://Assets/AttackPointer.png" id="2_oiudk"]
+[ext_resource type="Texture2D" uid="uid://cdv2whyjadwwr" path="res://Assets/AttackPointerV2.png" id="2_rcku6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kyb8h"]
 radius = 2.0
@@ -10,8 +10,8 @@ radius = 2.0
 script = ExtResource("1_rcku6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=622320739]
-scale = Vector2(2.545, 2.545)
-texture = ExtResource("2_oiudk")
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("2_rcku6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2120317768]
 shape = SubResource("CircleShape2D_kyb8h")

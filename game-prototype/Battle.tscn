@@ -40,20 +40,22 @@ position = Vector2(0, -2)
 script = ExtResource("3_pjn1s")
 AttackValue = 3
 
-[node name="AttackArea" type="Area2D" parent="BattleRuller" unique_id=442528262 node_paths=PackedStringArray("AttackMark", "AttackPointer", "CollisionShape")]
+[node name="AttackArea" type="Area2D" parent="BattleRuller" unique_id=442528262 node_paths=PackedStringArray("AttackMark", "AttackMarkSpawnArea", "AttackPointer")]
 visible = false
 position = Vector2(722, 319)
 script = ExtResource("5_3hmwm")
 AttackMark = NodePath("AttackMark")
+AttackMarkSpawnArea = NodePath("AttackMarkSpawnArea")
 AttackPointer = NodePath("AttackPointer")
-CollisionShape = NodePath("CollisionShape2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleRuller/AttackArea" unique_id=958519613]
+[node name="AttackMarkSpawnArea" type="CollisionShape2D" parent="BattleRuller/AttackArea" unique_id=958519613]
 shape = SubResource("CircleShape2D_lu41q")
 
 [node name="AttackMark" parent="BattleRuller/AttackArea" unique_id=2051472356 instance=ExtResource("7_w0ll1")]
+scale = Vector2(1.3, 1.3)
 
 [node name="AttackPointer" parent="BattleRuller/AttackArea" unique_id=709626723 instance=ExtResource("8_83ubk")]
 position = Vector2(0, -120)
+scale = Vector2(1.3, 1.3)
 
 [node name="UI" parent="." unique_id=1629314344 instance=ExtResource("1_u8cu3")]
