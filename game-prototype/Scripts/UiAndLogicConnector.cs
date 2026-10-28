@@ -15,11 +15,6 @@ public partial class UiAndLogicConnector : Node
 		_battleRuler.PlayerAttackFinished += OnPlayerAttackFinished;
 		_battleRuler.MagishnShishn.EnemyDefeated += OnEnemyDefeated;
 	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
 	
 	public void OnAttackButtonPressed()
 	{

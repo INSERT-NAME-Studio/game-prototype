@@ -1,7 +1,6 @@
-using System;
 using Godot;
 
-namespace GamePrototype;
+namespace GamePrototype.Scripts;
 
 public partial class MagishnShishn : Node2D
 {
@@ -27,15 +26,6 @@ public partial class MagishnShishn : Node2D
 		{
 			SetCurrentHealth(value);
 		}
-	}
-
-	public override void _Ready()
-	{
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
 	}
 
 	public void OnPlayerAttack()

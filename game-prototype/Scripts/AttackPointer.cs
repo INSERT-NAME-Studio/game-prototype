@@ -31,11 +31,6 @@ public partial class AttackPointer : CharacterBody2D
 			SetIsInsidePerfectStrikeArea(value);
 		}
 	}
-
-	public override void _Ready()
-	{
-		
-	}
 	
 	public override void _PhysicsProcess(double delta)
 	{

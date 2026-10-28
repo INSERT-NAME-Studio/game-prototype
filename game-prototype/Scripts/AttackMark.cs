@@ -1,5 +1,6 @@
 using Godot;
-using System;
+
+namespace GamePrototype.Scripts;
 
 public partial class AttackMark : Area2D
 {

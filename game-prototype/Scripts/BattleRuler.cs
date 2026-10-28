@@ -55,28 +55,9 @@ public partial class BattleRuler : Node2D
 
 	public void OnPlayerAttack()
 	{
-		PositionAttackMarkAndPointer();
+		AttackArea.PositionAttackMarkAndPointer();
 		AttackArea.Visible = true;
 		
-		StartPlayerAttackMinigame();
-	}
-
-	private void PositionAttackMarkAndPointer()
-	{
-		Vector2 attackAreaStartingPosition = new Vector2((float)(GetViewport().GetVisibleRect().Size.X * 0.5),
-			(float)(GetViewport().GetVisibleRect().Size.Y * 0.21));
-		
-		Vector2 attackMarkStartingPosition = Vector2.Zero;
-
-		Vector2 attackPointerStartingPosition = new Vector2(0, -87);
-		
-		AttackArea.SetPosition(attackAreaStartingPosition);
-		AttackArea.AttackMark.SetPosition(attackMarkStartingPosition);
-		AttackArea.AttackPointer.SetPosition(attackPointerStartingPosition);
-	}
-
-	private void StartPlayerAttackMinigame()
-	{
 		_playerAttackTimer.Start();
 		_attacking = true;
 	}

@@ -10,15 +10,9 @@ public partial class DialogWindow : MarginContainer
 	private Label _textLabel;
 	private Tween _typewriterTween;
 	
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_textLabel = GetNode<Label>("PanelContainer/Label");
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
 	}
 	
 	public void ShowText(string text, float secondsPerCharacter = 0.04f)
