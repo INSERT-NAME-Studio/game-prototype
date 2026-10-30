@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://s7ydn40cb60" path="res://Scripts/UiAndLogicConnector.cs" id="1_1046u"]
 [ext_resource type="PackedScene" uid="uid://c4frfql2yk67o" path="res://Enemy/magishn_shishn.tscn" id="1_lul25"]
 [ext_resource type="PackedScene" uid="uid://srdayp1sg6my" path="res://ui.tscn" id="1_u8cu3"]
-[ext_resource type="Script" uid="uid://c0lamh2ive1u0" path="res://Scripts/BattleRuler.cs" id="2_yflgj"]
-[ext_resource type="Script" uid="uid://345u7pnkdhj5" path="res://Scripts/Player.cs" id="3_pjn1s"]
+[ext_resource type="Script" uid="uid://c0lamh2ive1u0" path="res://Scripts/BattleRuller/BattleRuler.cs" id="2_yflgj"]
+[ext_resource type="Script" uid="uid://345u7pnkdhj5" path="res://Scripts/BattleRuller/Enteties/Player.cs" id="3_pjn1s"]
 [ext_resource type="Texture2D" uid="uid://ctxfkrs2ao643" path="res://Assets/Sprite-0001-export.png" id="3_w0ll1"]
-[ext_resource type="Script" uid="uid://cbhjdngmxdo0o" path="res://Scripts/AttackArea.cs" id="5_3hmwm"]
+[ext_resource type="Script" uid="uid://dod0mvhj0cels" path="res://Scripts/BattleRuller/AttackHendler/AttackHandler.cs" id="6_w0ll1"]
+[ext_resource type="Script" uid="uid://cbhjdngmxdo0o" path="res://Scripts/BattleRuller/AttackHendler/AttackArea.cs" id="7_0500f"]
 [ext_resource type="PackedScene" uid="uid://dr4jxc3gsog8p" path="res://AttackMark.tscn" id="7_w0ll1"]
 [ext_resource type="PackedScene" uid="uid://b3blrqbykht8y" path="res://AttackPointer.tscn" id="8_83ubk"]
 
@@ -18,11 +19,11 @@ script = ExtResource("1_1046u")
 _battleRuler = NodePath("BattleRuller")
 _ui = NodePath("UI")
 
-[node name="BattleRuller" type="Node2D" parent="." unique_id=1726539054 node_paths=PackedStringArray("Player", "MagishnShishn", "AttackArea")]
+[node name="BattleRuller" type="Node2D" parent="." unique_id=1726539054 node_paths=PackedStringArray("Player", "MagishnShishn", "AttackHandler")]
 script = ExtResource("2_yflgj")
 Player = NodePath("Player")
 MagishnShishn = NodePath("EnemySpawnPoint/MagishnShishn")
-AttackArea = NodePath("AttackArea")
+AttackHandler = NodePath("AttackHandler")
 
 [node name="Background" type="Sprite2D" parent="BattleRuller" unique_id=1068094485]
 position = Vector2(722.99994, 180)
@@ -38,24 +39,32 @@ scale = Vector2(5, 5)
 [node name="Player" type="Node2D" parent="BattleRuller" unique_id=971477071]
 position = Vector2(0, -2)
 script = ExtResource("3_pjn1s")
-AttackValue = 3
+DamageValue = 3
 
-[node name="AttackArea" type="Area2D" parent="BattleRuller" unique_id=442528262 node_paths=PackedStringArray("AttackMark", "AttackMarkSpawnArea", "AttackPointer")]
+[node name="AttackHandler" type="Node2D" parent="BattleRuller" unique_id=243744370 node_paths=PackedStringArray("AttackArea", "_playerAttackTimer")]
+script = ExtResource("6_w0ll1")
+AttackArea = NodePath("AttackArea")
+_playerAttackTimer = NodePath("Timer")
+
+[node name="AttackArea" type="Area2D" parent="BattleRuller/AttackHandler" unique_id=442528262 node_paths=PackedStringArray("AttackMark", "AttackMarkSpawnArea", "AttackPointer")]
 visible = false
 position = Vector2(722, 319)
-script = ExtResource("5_3hmwm")
+script = ExtResource("7_0500f")
 AttackMark = NodePath("AttackMark")
 AttackMarkSpawnArea = NodePath("AttackMarkSpawnArea")
 AttackPointer = NodePath("AttackPointer")
 
-[node name="AttackMarkSpawnArea" type="CollisionShape2D" parent="BattleRuller/AttackArea" unique_id=958519613]
+[node name="AttackMarkSpawnArea" type="CollisionShape2D" parent="BattleRuller/AttackHandler/AttackArea" unique_id=958519613]
 shape = SubResource("CircleShape2D_lu41q")
 
-[node name="AttackMark" parent="BattleRuller/AttackArea" unique_id=2051472356 instance=ExtResource("7_w0ll1")]
+[node name="AttackMark" parent="BattleRuller/AttackHandler/AttackArea" unique_id=2051472356 instance=ExtResource("7_w0ll1")]
 scale = Vector2(1.3, 1.3)
 
-[node name="AttackPointer" parent="BattleRuller/AttackArea" unique_id=709626723 instance=ExtResource("8_83ubk")]
+[node name="AttackPointer" parent="BattleRuller/AttackHandler/AttackArea" unique_id=709626723 instance=ExtResource("8_83ubk")]
 position = Vector2(0, -120)
 scale = Vector2(1.3, 1.3)
+
+[node name="Timer" type="Timer" parent="BattleRuller/AttackHandler" unique_id=132184323]
+wait_time = 3.0
 
 [node name="UI" parent="." unique_id=1629314344 instance=ExtResource("1_u8cu3")]

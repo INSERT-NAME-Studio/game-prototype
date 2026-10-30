@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://srdayp1sg6my"]
 
-[ext_resource type="Script" uid="uid://c21874k8jjbnw" path="res://Scripts/Ui.cs" id="1_fyqef"]
-[ext_resource type="Script" uid="uid://bxwv441y110i0" path="res://Scripts/TimeLeftBar.cs" id="2_27fn8"]
-[ext_resource type="Script" uid="uid://chmkax33i7hsu" path="res://Scripts/DialogWindow.cs" id="2_m6e0p"]
+[ext_resource type="Script" uid="uid://c21874k8jjbnw" path="res://Scripts/UI/Ui.cs" id="1_fyqef"]
+[ext_resource type="Script" uid="uid://bxwv441y110i0" path="res://Scripts/UI/TimeLeftBar.cs" id="2_27fn8"]
+[ext_resource type="Script" uid="uid://chmkax33i7hsu" path="res://Scripts/UI/DialogWindow.cs" id="2_m6e0p"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_510pd"]
 bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0)

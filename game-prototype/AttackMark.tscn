@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dr4jxc3gsog8p"]
 
-[ext_resource type="Script" uid="uid://cxqbee7k3wqxt" path="res://Scripts/AttackMark.cs" id="1_fcpup"]
+[ext_resource type="Script" uid="uid://cxqbee7k3wqxt" path="res://Scripts/BattleRuller/AttackMark.cs" id="1_fcpup"]
 [ext_resource type="Texture2D" uid="uid://bfmghh1dcc5tm" path="res://Assets/AttackMarkV2.png" id="2_fcpup"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_io2q0"]

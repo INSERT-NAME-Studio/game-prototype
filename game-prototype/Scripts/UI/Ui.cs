@@ -14,10 +14,10 @@ public partial class Ui : Control
 	[Export] public Button ItemsButton{ get; set; }
 	[Export] public Button FleeButton{ get; set; }
 	
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		DialogWindow.DialogFinished += OnDialogFinished;
+		AttackButton.Pressed += OnPlayerAttack;
 
 		AttackButton.GrabFocus();
 	}
@@ -28,6 +28,23 @@ public partial class Ui : Control
 		TimeLeftBar.OnPlayerAttack();
 	}
 
+	public void OnPlayerAttackFinished(int damageDealt)
+	{
+		TimeLeftBar.SetVisible(false);
+		
+		switch (damageDealt)
+		{
+			case <= 0:
+				ShowDialogWithText($"You have missed MagishnShishn");
+				break;
+			default:
+				ShowDialogWithText($"You deal {damageDealt} damage to MagishnShishn");
+				break;
+		}
+		
+		SetUiButtonsDisabled(false);
+	}
+	
 	public void SetUiButtonsDisabled(bool isDisabled)
 	{
 		foreach (Node node in GetTree().GetNodesInGroup("UiButtons"))
@@ -59,5 +76,12 @@ public partial class Ui : Control
 		Buttons.Visible = true;
 		
 		AttackButton.GrabFocus();
+	}
+
+	public async void OnEnemyDefeated()
+	{
+		await ToSignal(DialogWindow, DialogWindow.SignalName.DialogFinished);
+		
+		ShowDialogWithText($"You have defeated MagishnShishn.\n\nYou gained nothing ;)");
 	}
 }

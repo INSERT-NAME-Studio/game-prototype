@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4frfql2yk67o"]
 
-[ext_resource type="Script" uid="uid://nxexat8ui4yg" path="res://Scripts/MagishnShishn.cs" id="1_pkwet"]
+[ext_resource type="Script" uid="uid://nxexat8ui4yg" path="res://Scripts/BattleRuller/Enteties/MagishnShishn.cs" id="1_pkwet"]
 [ext_resource type="PackedScene" uid="uid://bm06nr7kv63kd" path="res://Enemy/magishn_shishn_anim.tscn" id="2_8u2fo"]
 
 [sub_resource type="Animation" id="Animation_l8tl6"]

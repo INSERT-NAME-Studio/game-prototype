@@ -1,6 +1,6 @@
 using Godot;
 
-namespace GamePrototype.Scripts;
+namespace GamePrototype.Scripts.BattleRuller.AttackHendler;
 
 public partial class AttackPointer : CharacterBody2D
 {
