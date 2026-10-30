@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Godot;
 
 namespace GamePrototype.Scripts;
@@ -8,31 +7,17 @@ public partial class BattleRuler : Node2D
 {
 	[Signal]
 	public delegate void PlayerAttackFinishedEventHandler(int damageDealt);
-
-	public enum BattleState
-	{
-		PlayerMenu,
-		SelectingTarget,
-		AttackMinigame,
-		EnemyTurn
-	}
 	
 	[Export] public Player Player;
 	[Export] public MagishnShishn MagishnShishn;
+
 	[Export] public AttackArea AttackArea;
 	
-	public List<MagishnShishn> Enemies;
-	private int _targetIndex;
-	
-	public BattleState State;
 	private Timer _playerAttackTimer;
+	private bool _attacking;
 	
 	public override void _Ready()
 	{
-		Enemies = GetNode<EnemiesRepo>("Enemies").GetEnemiesList();
-		
-		State = BattleState.PlayerMenu;
-		
 		_playerAttackTimer = new Timer
 		{
 			WaitTime = 3.0,
@@ -67,23 +52,6 @@ public partial class BattleRuler : Node2D
 				AttackArea.AttackPointer.SetIsInsidePerfectStrikeArea(false);
 		};
 	}
-	
-	public void OnAttackButtonPressed()
-	{
-		if (Enemies.Count == 0) return;
-		
-		if (Enemies.Count == 1)
-		{
-			_targetIndex = 0;
-			
-			//TODO Initiate attack minigame
-			
-			return;
-		}
-
-		State = BattleState.SelectingTarget;
-		_targetIndex = 0;
-	}
 
 	public void OnPlayerAttack()
 	{
@@ -91,12 +59,12 @@ public partial class BattleRuler : Node2D
 		AttackArea.Visible = true;
 		
 		_playerAttackTimer.Start();
-		State = BattleState.AttackMinigame;
+		_attacking = true;
 	}
 
 	private void OnAttackTimerTimeout()
 	{
-		State = BattleState.PlayerMenu;
+		_attacking = false;
 		int damageDealt = CalculatePlayerDamageDealt();
 		
 		EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
@@ -121,38 +89,17 @@ public partial class BattleRuler : Node2D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (State == BattleState.AttackMinigame)
+		if (!_attacking)
 		{
-			if (@event.IsActionPressed("ConfirmAttack"))
-			{
-				GetViewport().SetInputAsHandled();
-			
-				_playerAttackTimer.Stop();
-				OnAttackTimerTimeout();
-			}
+			return;
 		}
 		
-		else if (State == BattleState.SelectingTarget)
+		if (@event.IsActionPressed("ConfirmAttack"))
 		{
-			if (@event.IsActionPressed("ui_left"))
-			{
-				_targetIndex = (_targetIndex + 1) % Enemies.Count;
-			}
-
-			if (@event.IsActionPressed("ui_right"))
-			{
-				_targetIndex = (_targetIndex - 1 + Enemies.Count) % Enemies.Count;
-			}
-
-			if (@event.IsActionPressed("ui_accept"))
-			{
-				//TODO initiate attack minigame
-			}
-
-			if (@event.IsActionPressed("ui_cancel"))
-			{
-				State = BattleState.PlayerMenu;
-			}
+			GetViewport().SetInputAsHandled();
+			
+			_playerAttackTimer.Stop();
+			OnAttackTimerTimeout();
 		}
 	}
 }
