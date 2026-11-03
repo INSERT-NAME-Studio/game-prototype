@@ -59,6 +59,9 @@ public partial class Enemies : Node2D
     {
         _selecting = false;
         
+        _selectedEnemy.GenericAnimations.Play("RESET");
+        _selectedEnemy.GenericAnimations.Advance(0);
+        
         HideAllEnemies();
         EmitSignal(SignalName.EnemySelected, _selectedEnemy);
     }
