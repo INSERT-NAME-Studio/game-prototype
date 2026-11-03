@@ -17,15 +17,19 @@ public partial class Ui : Control
 	public override void _Ready()
 	{
 		DialogWindow.DialogFinished += OnDialogFinished;
-		AttackButton.Pressed += OnPlayerAttack;
+		AttackButton.Pressed += OnAttackButtonPressed;
 
 		AttackButton.GrabFocus();
 	}
 
-	public void OnPlayerAttack()
+	public void OnAttackButtonPressed()
 	{
 		SetUiButtonsDisabled(true);
-		TimeLeftBar.OnPlayerAttack();
+	}
+
+	public void OnPlayerAttackStarted(double timerDuration)
+	{
+		TimeLeftBar.OnPlayerAttack(timerDuration);
 	}
 
 	public void OnPlayerAttackFinished(int damageDealt)
@@ -43,6 +47,12 @@ public partial class Ui : Control
 		}
 		
 		SetUiButtonsDisabled(false);
+	}
+
+	public void OnPlayerAttackCanceled()
+	{
+		SetUiButtonsDisabled(false);
+		AttackButton.GrabFocus();
 	}
 	
 	public void SetUiButtonsDisabled(bool isDisabled)
@@ -78,6 +88,7 @@ public partial class Ui : Control
 		AttackButton.GrabFocus();
 	}
 
+	//Not used for now. Might get in handy for after battle screen.
 	public async void OnEnemyDefeated()
 	{
 		await ToSignal(DialogWindow, DialogWindow.SignalName.DialogFinished);

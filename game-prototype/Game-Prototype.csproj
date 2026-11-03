@@ -8,4 +8,16 @@
   <ItemGroup>
     <Folder Include="Scripts\UI\" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Scripts\BattleRuller\**" />
+    <Compile Remove="Scripts\BattleRuler\AttackHendler\**" />
+    <Compile Remove="Scripts\BattleRuler\**" />
+    <Compile Remove="Scripts\BattleLogic\AttackHandler\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Scripts\BattleRuller\**" />
+    <EmbeddedResource Remove="Scripts\BattleRuler\AttackHendler\**" />
+    <EmbeddedResource Remove="Scripts\BattleRuler\**" />
+    <EmbeddedResource Remove="Scripts\BattleLogic\AttackHandler\**" />
+  </ItemGroup>
 </Project>

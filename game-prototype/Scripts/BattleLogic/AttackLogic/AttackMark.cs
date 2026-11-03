@@ -1,6 +1,6 @@
 using Godot;
 
-namespace GamePrototype.Scripts.BattleRuller.AttackHendler;
+namespace GamePrototype.Scripts.BattleLogic.AttackLogic;
 
 public partial class AttackMark : Area2D
 {

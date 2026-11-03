@@ -1,6 +1,6 @@
 using Godot;
 
-namespace GamePrototype.Scripts;
+namespace GamePrototype.Scripts.BattleLogic.Enteties;
 
 public partial class Player : Node2D
 {

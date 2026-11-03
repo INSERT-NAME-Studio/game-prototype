@@ -1,17 +1,17 @@
 using Godot;
 
-namespace GamePrototype.Scripts;
+namespace GamePrototype.Scripts.BattleLogic.Enteties;
 
 public partial class MagishnShishn : Node2D
 {
 	[Signal]
-	public delegate void EnemyDefeatedEventHandler();
+	public delegate void EnemyDefeatedEventHandler(MagishnShishn enemy);
 	
 	[Export] private int _maxHealth;
 	[Export] private int _currentHealth;
 	
-	[Export] private AnimationPlayer _genericAnimations;
-	[Export] private AnimationPlayer _specificAnimations;
+	[Export] public AnimationPlayer GenericAnimations;
+	[Export] public AnimationPlayer SpecificAnimations;
 	
 	[Export] public ProgressBar HpProgressBar { get; set; }
 	private Tween _hpProgressBarTween;
@@ -30,40 +30,54 @@ public partial class MagishnShishn : Node2D
 
 	public void OnPlayerAttack()
 	{
-		_genericAnimations.Play("PlayerAttackStarted");
+		GenericAnimations.Play("PlayerAttackStarted");
+	}
+
+	public void OnPlayerAttackFinished(int damageDealt)
+	{
+		if (_currentHealth <= 0)
+		{
+			return;
+		}
+		
+		GenericAnimations.Play("RESET");
+		GenericAnimations.Advance(0);
+		
+		SpecificAnimations.Queue("Idle");
 	}
 	
 	public void TakeDamage(int damage)
 	{
-		_genericAnimations.Play("RESET");
-		_genericAnimations.Advance(0);
-
 		if (damage <= 0)
 		{
 			return;
 		}
 		
 		CurrentHealth -= damage;
-
-		GD.Print(_currentHealth);
-
+		
 		if (_currentHealth <= 0)
 		{
 			return;
 		}
 		
-		_genericAnimations.Play("GetHit");
-		_specificAnimations.Play("GetHit");
+		GenericAnimations.Play("GetHit");
+		SpecificAnimations.Play("GetHit");
 		
-		_specificAnimations.Queue("Idle");
+		SpecificAnimations.Queue("Idle");
 	}
 
-	public void GetDefeated()
+	public async void GetDefeated()
 	{
-		_genericAnimations.Play("Defeated");
-		_specificAnimations.Play("Defeated");
-
-		EmitSignal(SignalName.EnemyDefeated);
+		HpProgressBar.SetVisible(false);
+		
+		GenericAnimations.Play("Defeated");
+		SpecificAnimations.Play("Defeated");
+		
+		EmitSignal(SignalName.EnemyDefeated, this);
+		
+		await ToSignal(SpecificAnimations, AnimationMixer.SignalName.AnimationFinished);
+		
+		QueueFree();
 	}
 
 	public void SetCurrentHealth(int health)

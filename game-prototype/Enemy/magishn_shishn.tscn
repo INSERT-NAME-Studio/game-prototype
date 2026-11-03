@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4frfql2yk67o"]
 
-[ext_resource type="Script" uid="uid://nxexat8ui4yg" path="res://Scripts/BattleRuller/Enteties/MagishnShishn.cs" id="1_pkwet"]
+[ext_resource type="Script" uid="uid://nxexat8ui4yg" path="res://Scripts/BattleLogic/Enteties/MagishnShishn.cs" id="1_pkwet"]
 [ext_resource type="PackedScene" uid="uid://bm06nr7kv63kd" path="res://Enemy/magishn_shishn_anim.tscn" id="2_8u2fo"]
 
 [sub_resource type="Animation" id="Animation_l8tl6"]
@@ -31,6 +31,23 @@ tracks/1/keys = {
 "values": [0.0, 1.5690509975429023]
 }
 
+[sub_resource type="Animation" id="Animation_b6c66"]
+resource_name = "Focused"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MagishnShishn/MagishnShishnAnim:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.23921569, 0.23921569, 0.23921569, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_yym03"]
 resource_name = "GetHit"
 tracks/0/type = "value"
@@ -59,7 +76,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(0.24115604, 0.24115604, 0.24115604, 1)]
+"values": [Color(1, 1, 1, 1), Color(0.23921569, 0.23921569, 0.23921569, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_s4ke5"]
@@ -100,10 +117,23 @@ tracks/2/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MagishnShishn/MagishnShishnAnim:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pkwet"]
 _data = {
 &"Defeated": SubResource("Animation_l8tl6"),
+&"Focused": SubResource("Animation_b6c66"),
 &"GetHit": SubResource("Animation_yym03"),
 &"PlayerAttackStarted": SubResource("Animation_pkwet"),
 &"RESET": SubResource("Animation_s4ke5")
@@ -129,12 +159,12 @@ expand_margin_top = 5.0
 expand_margin_bottom = 5.0
 anti_aliasing = false
 
-[node name="MagishnShishn" type="Node2D" unique_id=776255977 node_paths=PackedStringArray("_genericAnimations", "_specificAnimations", "HpProgressBar")]
+[node name="MagishnShishn" type="Node2D" unique_id=776255977 node_paths=PackedStringArray("GenericAnimations", "SpecificAnimations", "HpProgressBar")]
 script = ExtResource("1_pkwet")
 _maxHealth = 10
 _currentHealth = 10
-_genericAnimations = NodePath("AnimationPlayer")
-_specificAnimations = NodePath("MagishnShishnAnim/AnimationPlayer")
+GenericAnimations = NodePath("AnimationPlayer")
+SpecificAnimations = NodePath("MagishnShishnAnim/AnimationPlayer")
 HpProgressBar = NodePath("HpProgressBar")
 
 [node name="MagishnShishnAnim" parent="." unique_id=1659333275 instance=ExtResource("2_8u2fo")]

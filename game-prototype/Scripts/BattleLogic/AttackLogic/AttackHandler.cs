@@ -1,9 +1,12 @@
+using GamePrototype.Scripts.BattleLogic.Enteties;
 using Godot;
 
-namespace GamePrototype.Scripts.BattleRuller.AttackHendler;
+namespace GamePrototype.Scripts.BattleLogic.AttackLogic;
 
 public partial class AttackHandler : Node2D
 {
+	[Signal]
+	public delegate void PlayerAttackStartedEventHandler(double timerDuration);
 	[Signal]
 	public delegate void PlayerAttackFinishedEventHandler(int damageDealt);
 	
@@ -11,17 +14,23 @@ public partial class AttackHandler : Node2D
 	[Export] private Timer _playerAttackTimer;
 
 	public int PlayerDamageValue { get; set; }
+
+	private MagishnShishn _enemy;
 	private bool _attacking;
 	
 	public override void _Ready()
 	{
 		_playerAttackTimer.Timeout += FinishAttack;
 	}
-
-	public void Attack()
+	
+	public void Attack(MagishnShishn enemy)
 	{
+		_enemy = enemy;
+		
 		AttackArea.PositionAttackMarkAndPointer();
 		AttackArea.Visible = true;
+		
+		EmitSignal(SignalName.PlayerAttackStarted, _playerAttackTimer.WaitTime);
 		
 		_playerAttackTimer.Start();
 		_attacking = true;
@@ -33,7 +42,10 @@ public partial class AttackHandler : Node2D
 		_attacking = false;
 		
 		int damageDealt = CalculatePlayerDamageDealt();
+		
 		EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
+		
+		_enemy.TakeDamage(damageDealt);
 	}
 	
 	private int CalculatePlayerDamageDealt()

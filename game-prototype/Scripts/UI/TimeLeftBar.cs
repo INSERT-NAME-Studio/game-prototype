@@ -7,7 +7,7 @@ public partial class TimeLeftBar : ProgressBar
 	[Export] public Label BarText {get; set;}
 	private Tween _timeLeftBarTween;
 
-	public void OnPlayerAttack()
+	public void OnPlayerAttack(double timerDuration)
 	{
 		if (_timeLeftBarTween != null && _timeLeftBarTween.IsRunning())
 		{
@@ -20,6 +20,6 @@ public partial class TimeLeftBar : ProgressBar
 		SetVisible(true);
 		
 		_timeLeftBarTween = CreateTween();
-		_timeLeftBarTween.TweenProperty(this, Range.PropertyName.Value.ToString(), 0.0f, 3.0f);
+		_timeLeftBarTween.TweenProperty(this, Range.PropertyName.Value.ToString(), 0.0f, (float)timerDuration);
 	}
 }
