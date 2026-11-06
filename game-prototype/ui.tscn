@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c21874k8jjbnw" path="res://Scripts/UI/Ui.cs" id="1_fyqef"]
 [ext_resource type="Script" uid="uid://bxwv441y110i0" path="res://Scripts/UI/TimeLeftBar.cs" id="2_27fn8"]
 [ext_resource type="Script" uid="uid://chmkax33i7hsu" path="res://Scripts/UI/DialogWindow.cs" id="2_m6e0p"]
+[ext_resource type="Script" uid="uid://by5iyr6n2ksit" path="res://Scripts/UI/Buttons.cs" id="4_nltto"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_510pd"]
 bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0)
@@ -62,7 +63,7 @@ corner_radius_bottom_left = 60
 corner_detail = 1
 anti_aliasing = false
 
-[node name="UI" type="Control" unique_id=1629314344 node_paths=PackedStringArray("DialogWindow", "Buttons", "TimeLeftBar", "AttackButton", "InteractButton", "ItemsButton", "FleeButton")]
+[node name="UI" type="Control" unique_id=1629314344 node_paths=PackedStringArray("DialogWindow", "Buttons", "TimeLeftBar")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,10 +74,6 @@ script = ExtResource("1_fyqef")
 DialogWindow = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow")
 Buttons = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons")
 TimeLeftBar = NodePath("VBoxContainer/PanelContainer/MarginContainer/TimeLeftBar")
-AttackButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/AttackButton")
-InteractButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/InteractButton")
-ItemsButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/ItemsButton")
-FleeButton = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons/FleeButton")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=145903443]
 layout_mode = 1
@@ -156,12 +153,17 @@ theme_override_font_sizes/font_size = 42
 text = "Player attacked!"
 text_overrun_behavior = 1
 
-[node name="Buttons" type="GridContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=347868289]
+[node name="Buttons" type="GridContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=347868289 node_paths=PackedStringArray("Attack", "Interact", "Items", "Flee")]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 2
+script = ExtResource("4_nltto")
+Attack = NodePath("AttackButton")
+Interact = NodePath("InteractButton")
+Items = NodePath("ItemsButton")
+Flee = NodePath("FleeButton")
 
 [node name="AttackButton" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons" unique_id=646450036 groups=["UiButtons"]]
 custom_minimum_size = Vector2(450, 75)

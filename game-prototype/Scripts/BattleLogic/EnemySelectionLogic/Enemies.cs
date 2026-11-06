@@ -104,19 +104,16 @@ public partial class Enemies : Node2D
             
             FocusChanged();
         }
-        
         else if (@event.IsActionPressed("ui_left"))
         {
             _currentIndex = (_currentIndex + 1 + _enemies.Count) % _enemies.Count;
             
             FocusChanged();
         }
-        
         else if (@event.IsActionPressed("ui_accept"))
         {
             FinishEnemySelection();
         }
-        
         else if (@event.IsActionPressed("ui_cancel"))
         {
             _selecting = false;

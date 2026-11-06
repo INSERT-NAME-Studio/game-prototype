@@ -1,30 +1,28 @@
+using System;
+using System.Collections.Generic;
+using GamePrototype.Scripts.Resources;
 using Godot;
 
-namespace GamePrototype.Scripts;
+namespace GamePrototype.Scripts.UI;
 
 public partial class Ui : Control
 {
 	[Export] public DialogWindow DialogWindow { get; set; }
-	[Export] public GridContainer Buttons{ get; set; }
+	[Export] public Buttons Buttons{ get; set; }
 	
 	[Export] public TimeLeftBar TimeLeftBar { get; set; }
-	
-	[Export] public Button AttackButton{ get; set; }
-	[Export] public Button InteractButton{ get; set; }
-	[Export] public Button ItemsButton{ get; set; }
-	[Export] public Button FleeButton{ get; set; }
 	
 	public override void _Ready()
 	{
 		DialogWindow.DialogFinished += OnDialogFinished;
-		AttackButton.Pressed += OnAttackButtonPressed;
+		Buttons.Attack.Pressed += OnAttackButtonPressed;
 
-		AttackButton.GrabFocus();
+		Buttons.Attack.GrabFocus();
 	}
 
 	public void OnAttackButtonPressed()
 	{
-		SetUiButtonsDisabled(true);
+		Buttons.SetUiButtonsDisabled(true);
 	}
 
 	public void OnPlayerAttackStarted(double timerDuration)
@@ -46,30 +44,25 @@ public partial class Ui : Control
 				break;
 		}
 		
-		SetUiButtonsDisabled(false);
+		Buttons.SetUiButtonsDisabled(false);
 	}
 
 	public void OnPlayerAttackCanceled()
 	{
-		SetUiButtonsDisabled(false);
-		AttackButton.GrabFocus();
+		Buttons.SetUiButtonsDisabled(false);
+		Buttons.Attack.GrabFocus();
 	}
-	
-	public void SetUiButtonsDisabled(bool isDisabled)
+
+	public void OnItemListReceived(IReadOnlyList<ItemResource> items)
 	{
-		foreach (Node node in GetTree().GetNodesInGroup("UiButtons"))
+		string itemsToShow = "You have:\n";
+		
+		foreach (var item in items)
 		{
-			if (node is not Button button)
-			{
-				continue;
-			}
-			
-			button.SetDisabled(isDisabled);
-			if (button.HasFocus())
-			{
-				button.ReleaseFocus();
-			}
+			itemsToShow += $"\n{item.ItemName}";
 		}
+		
+		ShowDialogWithText(itemsToShow);
 	}
 	
 	public void ShowDialogWithText(string text)
@@ -85,7 +78,7 @@ public partial class Ui : Control
 		DialogWindow.Visible = false;
 		Buttons.Visible = true;
 		
-		AttackButton.GrabFocus();
+		Buttons.Attack.GrabFocus();
 	}
 
 	//Not used for now. Might get in handy for after battle screen.

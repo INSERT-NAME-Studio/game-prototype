@@ -24,6 +24,11 @@ public partial class BattleRuler : Node2D
 	{
 		Enemies.StartEnemySelection();
 	}
+
+	public void OnItemsOpened()
+	{
+		Player.SendItemList();
+	}
 	
 	public void Flee()
 	{
