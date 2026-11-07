@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s7ydn40cb60" path="res://Scripts/UiAndLogicConnector.cs" id="1_1046u"]
 [ext_resource type="PackedScene" uid="uid://c4frfql2yk67o" path="res://Enemy/magishn_shishn.tscn" id="1_lul25"]
-[ext_resource type="PackedScene" uid="uid://srdayp1sg6my" path="res://ui.tscn" id="1_u8cu3"]
+[ext_resource type="PackedScene" uid="uid://srdayp1sg6my" path="res://Scenes/ui.tscn" id="1_u8cu3"]
 [ext_resource type="Script" uid="uid://c0lamh2ive1u0" path="res://Scripts/BattleLogic/BattleRuler.cs" id="2_yflgj"]
 [ext_resource type="Script" uid="uid://345u7pnkdhj5" path="res://Scripts/BattleLogic/Enteties/Player.cs" id="3_pjn1s"]
 [ext_resource type="Texture2D" uid="uid://ctxfkrs2ao643" path="res://Assets/Sprite-0001-export.png" id="3_w0ll1"]
@@ -10,8 +10,8 @@
 [ext_resource type="Script" uid="uid://dfvkg334vb6f2" path="res://Scripts/BattleLogic/EnemySelectionLogic/SpawnPoint.cs" id="5_sqcgj"]
 [ext_resource type="Script" uid="uid://dod0mvhj0cels" path="res://Scripts/BattleLogic/AttackLogic/AttackHandler.cs" id="6_w0ll1"]
 [ext_resource type="Script" uid="uid://cbhjdngmxdo0o" path="res://Scripts/BattleLogic/AttackLogic/AttackArea.cs" id="7_0500f"]
-[ext_resource type="PackedScene" uid="uid://dr4jxc3gsog8p" path="res://AttackMark.tscn" id="7_w0ll1"]
-[ext_resource type="PackedScene" uid="uid://b3blrqbykht8y" path="res://AttackPointer.tscn" id="8_83ubk"]
+[ext_resource type="PackedScene" uid="uid://dr4jxc3gsog8p" path="res://Scenes/AttackMark.tscn" id="7_w0ll1"]
+[ext_resource type="PackedScene" uid="uid://b3blrqbykht8y" path="res://Scenes/AttackPointer.tscn" id="8_83ubk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lu41q"]
 radius = 120.0

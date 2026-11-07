@@ -1,6 +1,7 @@
 using GamePrototype.Scripts.BattleLogic.AttackLogic;
 using GamePrototype.Scripts.BattleLogic.EnemySelectionLogic;
 using GamePrototype.Scripts.BattleLogic.Enteties;
+using GamePrototype.Scripts.Resources;
 using Godot;
 
 namespace GamePrototype.Scripts.BattleLogic;
@@ -28,6 +29,11 @@ public partial class BattleRuler : Node2D
 	public void OnItemsOpened()
 	{
 		Player.SendItemList();
+	}
+
+	public void OnItemSelected(ItemResource item)
+	{
+		item.Use();
 	}
 	
 	public void Flee()

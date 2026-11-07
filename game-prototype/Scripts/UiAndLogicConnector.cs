@@ -12,6 +12,8 @@ public partial class UiAndLogicConnector : Node
 		_ui.Buttons.Attack.Pressed += _battleRuler.OnPlayerAttack;
 		_ui.Buttons.Items.Pressed += _battleRuler.OnItemsOpened;
 		_ui.Buttons.Flee.Pressed += _battleRuler.Flee;
+		
+		_ui.Inventory.ItemSelected += _battleRuler.OnItemSelected;
 
 		_battleRuler.AttackHandler.PlayerAttackStarted += _ui.OnPlayerAttackStarted;
 		_battleRuler.AttackHandler.PlayerAttackFinished += _ui.OnPlayerAttackFinished;

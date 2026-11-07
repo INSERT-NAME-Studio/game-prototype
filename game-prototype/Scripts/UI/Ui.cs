@@ -7,14 +7,19 @@ namespace GamePrototype.Scripts.UI;
 
 public partial class Ui : Control
 {
+	[Export] public TimeLeftBar TimeLeftBar { get; set; }
+	[Export] public Inventory Inventory { get; set; }
+	
 	[Export] public DialogWindow DialogWindow { get; set; }
 	[Export] public Buttons Buttons{ get; set; }
 	
-	[Export] public TimeLeftBar TimeLeftBar { get; set; }
-	
 	public override void _Ready()
 	{
-		DialogWindow.DialogFinished += OnDialogFinished;
+		Inventory.ItemSelected += OnItemSelected;
+		Inventory.ItemSelectionCanceled += OnItemsSelectionCanceled;
+		
+		DialogWindow.DialogText.DialogFinished += OnDialogFinished;
+		
 		Buttons.Attack.Pressed += OnAttackButtonPressed;
 
 		Buttons.Attack.GrabFocus();
@@ -55,14 +60,25 @@ public partial class Ui : Control
 
 	public void OnItemListReceived(IReadOnlyList<ItemResource> items)
 	{
-		string itemsToShow = "You have:\n";
+		Buttons.Visible = false;
+		DialogWindow.Visible = true;
 		
-		foreach (var item in items)
-		{
-			itemsToShow += $"\n{item.ItemName}";
-		}
+		DialogWindow.DisplayItems(items);
+	}
+
+	public void OnItemSelected(ItemResource item)
+	{
+		DialogWindow.ShowText($"You have used {item.ItemName}");
 		
-		ShowDialogWithText(itemsToShow);
+		Buttons.Attack.GrabFocus();
+	}
+
+	public void OnItemsSelectionCanceled()
+	{
+		DialogWindow.Visible = false;
+		Buttons.Visible = true;
+		
+		Buttons.Attack.GrabFocus();
 	}
 	
 	public void ShowDialogWithText(string text)
@@ -84,7 +100,7 @@ public partial class Ui : Control
 	//Not used for now. Might get in handy for after battle screen.
 	public async void OnEnemyDefeated()
 	{
-		await ToSignal(DialogWindow, DialogWindow.SignalName.DialogFinished);
+		await ToSignal(DialogWindow, DialogText.SignalName.DialogFinished);
 		
 		ShowDialogWithText($"You have defeated MagishnShishn.\n\nYou gained nothing ;)");
 	}

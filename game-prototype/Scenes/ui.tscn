@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://srdayp1sg6my"]
 
-[ext_resource type="Script" uid="uid://c21874k8jjbnw" path="res://Scripts/UI/Ui.cs" id="1_fyqef"]
-[ext_resource type="Script" uid="uid://bxwv441y110i0" path="res://Scripts/UI/TimeLeftBar.cs" id="2_27fn8"]
-[ext_resource type="Script" uid="uid://chmkax33i7hsu" path="res://Scripts/UI/DialogWindow.cs" id="2_m6e0p"]
-[ext_resource type="Script" uid="uid://by5iyr6n2ksit" path="res://Scripts/UI/Buttons.cs" id="4_nltto"]
+[ext_resource type="Script" uid="uid://c21874k8jjbnw" path="res://Scripts/UI/Ui.cs" id="1_2246s"]
+[ext_resource type="Script" uid="uid://bxwv441y110i0" path="res://Scripts/UI/TimeLeftBar.cs" id="2_q7pk6"]
+[ext_resource type="Script" uid="uid://chmkax33i7hsu" path="res://Scripts/UI/DialogWindow/DialogWindow.cs" id="3_m78vo"]
+[ext_resource type="Script" uid="uid://bs8ob0fhiy3ql" path="res://Scripts/UI/DialogWindow/Inventory.cs" id="3_q7pk6"]
+[ext_resource type="Script" uid="uid://bmwruveks2bd4" path="res://Scripts/UI/DialogWindow/DialogText.cs" id="4_mmixe"]
+[ext_resource type="Texture2D" uid="uid://dt3tkak58wokp" path="res://Assets/AttackMark.png" id="4_ryf15"]
+[ext_resource type="Script" uid="uid://by5iyr6n2ksit" path="res://Scripts/UI/Buttons.cs" id="4_smcll"]
+[ext_resource type="Texture2D" uid="uid://cdn6ftbc2towy" path="res://Assets/AttackPointer.png" id="5_mmixe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_510pd"]
 bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0)
@@ -63,17 +67,18 @@ corner_radius_bottom_left = 60
 corner_detail = 1
 anti_aliasing = false
 
-[node name="UI" type="Control" unique_id=1629314344 node_paths=PackedStringArray("DialogWindow", "Buttons", "TimeLeftBar")]
+[node name="UI" type="Control" unique_id=1629314344 node_paths=PackedStringArray("TimeLeftBar", "Inventory", "DialogWindow", "Buttons")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_fyqef")
+script = ExtResource("1_2246s")
+TimeLeftBar = NodePath("VBoxContainer/PanelContainer/TimerMarginContainer/TimeLeftBar")
+Inventory = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer/Inventory/MarginContainer/InventoryGridContainer")
 DialogWindow = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow")
 Buttons = NodePath("VBoxContainer/ButtonsAndStats/VBoxContainer/Buttons")
-TimeLeftBar = NodePath("VBoxContainer/PanelContainer/MarginContainer/TimeLeftBar")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=145903443]
 layout_mode = 1
@@ -89,13 +94,13 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_510pd")
 
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer" unique_id=1994989155]
+[node name="TimerMarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer" unique_id=1994989155]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/margin_left = 200
 theme_override_constants/margin_right = 200
 
-[node name="TimeLeftBar" type="ProgressBar" parent="VBoxContainer/PanelContainer/MarginContainer" unique_id=273755374 node_paths=PackedStringArray("BarText")]
+[node name="TimeLeftBar" type="ProgressBar" parent="VBoxContainer/PanelContainer/TimerMarginContainer" unique_id=273755374 node_paths=PackedStringArray("BarText")]
 visible = false
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
@@ -103,10 +108,10 @@ theme_override_styles/background = SubResource("StyleBoxFlat_w0ll1")
 theme_override_styles/fill = SubResource("StyleBoxFlat_83ubk")
 value = 100.0
 show_percentage = false
-script = ExtResource("2_27fn8")
+script = ExtResource("2_q7pk6")
 BarText = NodePath("Label")
 
-[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/MarginContainer/TimeLeftBar" unique_id=736565457]
+[node name="Label" type="Label" parent="VBoxContainer/PanelContainer/TimerMarginContainer/TimeLeftBar" unique_id=736565457]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -131,7 +136,7 @@ size_flags_stretch_ratio = 0.5
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ButtonsAndStats" unique_id=635568529]
 layout_mode = 2
 
-[node name="DialogWindow" type="MarginContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=1703866507]
+[node name="DialogWindow" type="MarginContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=1703866507 node_paths=PackedStringArray("DialogText", "Inventory")]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
@@ -139,19 +144,90 @@ theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
-script = ExtResource("2_m6e0p")
+script = ExtResource("3_m78vo")
+DialogText = NodePath("PanelContainer/DialogText")
+Inventory = NodePath("PanelContainer/Inventory/MarginContainer/InventoryGridContainer")
 
 [node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow" unique_id=1955349536]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_lu41q")
 
-[node name="Label" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer" unique_id=1379371768]
+[node name="DialogText" type="Label" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer" unique_id=1379371768]
+visible = false
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 42
 text = "Player attacked!"
 text_overrun_behavior = 1
+script = ExtResource("4_mmixe")
+
+[node name="Inventory" type="ScrollContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer" unique_id=1560749312]
+custom_minimum_size = Vector2(1300, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+follow_focus = true
+scroll_vertical_custom_step = 105.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer/Inventory" unique_id=1253815153]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="InventoryGridContainer" type="GridContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer/Inventory/MarginContainer" unique_id=1694776760]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 30
+columns = 2
+script = ExtResource("3_q7pk6")
+
+[node name="Button" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer/Inventory/MarginContainer/InventoryGridContainer" unique_id=1704392566]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 20
+theme_override_font_sizes/font_size = 32
+text = "Button 1"
+icon = ExtResource("4_ryf15")
+alignment = 0
+expand_icon = true
+
+[node name="Button2" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer/Inventory/MarginContainer/InventoryGridContainer" unique_id=666350648]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Button 2"
+icon = ExtResource("5_mmixe")
+expand_icon = true
+
+[node name="Button3" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer/Inventory/MarginContainer/InventoryGridContainer" unique_id=534805923]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Button 1"
+icon = ExtResource("4_ryf15")
+expand_icon = true
+
+[node name="Button4" type="Button" parent="VBoxContainer/ButtonsAndStats/VBoxContainer/DialogWindow/PanelContainer/Inventory/MarginContainer/InventoryGridContainer" unique_id=153897843]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Button 1"
+icon = ExtResource("4_ryf15")
+expand_icon = true
 
 [node name="Buttons" type="GridContainer" parent="VBoxContainer/ButtonsAndStats/VBoxContainer" unique_id=347868289 node_paths=PackedStringArray("Attack", "Interact", "Items", "Flee")]
 layout_mode = 2
@@ -159,7 +235,7 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 columns = 2
-script = ExtResource("4_nltto")
+script = ExtResource("4_smcll")
 Attack = NodePath("AttackButton")
 Interact = NodePath("InteractButton")
 Items = NodePath("ItemsButton")

@@ -19,6 +19,7 @@ public partial class Buttons : GridContainer
 			}
 			
 			button.SetDisabled(isDisabled);
+			button.FocusMode = isDisabled ? FocusModeEnum.None : FocusModeEnum.All;
 			if (button.HasFocus())
 			{
 				button.ReleaseFocus();
