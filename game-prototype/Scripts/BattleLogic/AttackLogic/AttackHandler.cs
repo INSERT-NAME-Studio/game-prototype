@@ -55,7 +55,6 @@ public partial class AttackHandler : Node2D
 		if (AttackArea.AttackPointer.IsInsidePerfectStrikeArea)
 		{
 			damageDealt = PlayerDamageValue;
-				
 		}
 		else if (AttackArea.AttackPointer.IsInsideAttackMark && !AttackArea.AttackPointer.IsInsidePerfectStrikeArea)
 		{
