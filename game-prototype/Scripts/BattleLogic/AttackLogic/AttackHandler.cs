@@ -14,7 +14,34 @@ public partial class AttackHandler : Node2D
     [Export] public AttackArea AttackArea;
     [Export] private Timer _playerAttackTimer;
 
+<<<<<<< HEAD
     public int PlayerDamageValue { get; set; }
+=======
+	private void FinishAttack()
+	{
+		AttackArea.SetVisible(false);
+		_attacking = false;
+		
+		int damageDealt = CalculatePlayerDamageDealt();
+		
+		EmitSignal(SignalName.PlayerAttackFinished, damageDealt);
+		
+		_enemy.TakeDamage(damageDealt);
+	}
+	
+	private int CalculatePlayerDamageDealt()
+	{
+		int damageDealt = 0;
+		
+		if (AttackArea.AttackPointer.IsInsidePerfectStrikeArea)
+		{
+			damageDealt = PlayerDamageValue;
+		}
+		else if (AttackArea.AttackPointer.IsInsideAttackMark && !AttackArea.AttackPointer.IsInsidePerfectStrikeArea)
+		{
+			damageDealt = (int)(PlayerDamageValue * 0.75);
+		}
+>>>>>>> 31e93f9e7c77dea663d87e25b825203b3312a14c
 
     private MagishnShishn _enemy;
     private bool _attacking;
