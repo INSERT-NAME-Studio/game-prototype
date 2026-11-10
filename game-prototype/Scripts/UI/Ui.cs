@@ -1,107 +1,107 @@
-using System;
 using System.Collections.Generic;
 using GamePrototype.Scripts.Resources;
+using GamePrototype.Scripts.UI.DialogWindowLogic;
 using Godot;
 
 namespace GamePrototype.Scripts.UI;
 
 public partial class Ui : Control
 {
-	[Export] public TimeLeftBar TimeLeftBar { get; set; }
-	[Export] public Inventory Inventory { get; set; }
-	
-	[Export] public DialogWindow DialogWindow { get; set; }
-	[Export] public Buttons Buttons{ get; set; }
-	
-	public override void _Ready()
-	{
-		Inventory.ItemSelected += OnItemSelected;
-		Inventory.ItemSelectionCanceled += OnItemsSelectionCanceled;
-		
-		DialogWindow.DialogText.DialogFinished += OnDialogFinished;
-		
-		Buttons.Attack.Pressed += OnAttackButtonPressed;
+    [Export] public TimeLeftBar TimeLeftBar { get; set; }
+    [Export] public Inventory Inventory { get; set; }
 
-		Buttons.Attack.GrabFocus();
-	}
+    [Export] public DialogWindow DialogWindow { get; set; }
+    [Export] public Buttons Buttons { get; set; }
 
-	public void OnAttackButtonPressed()
-	{
-		Buttons.SetUiButtonsDisabled(true);
-	}
+    public override void _Ready()
+    {
+        Inventory.ItemSelected += OnItemSelected;
+        Inventory.ItemSelectionCanceled += OnItemsSelectionCanceled;
 
-	public void OnPlayerAttackStarted(double timerDuration)
-	{
-		TimeLeftBar.OnPlayerAttack(timerDuration);
-	}
+        DialogWindow.DialogText.DialogFinished += OnDialogFinished;
 
-	public void OnPlayerAttackFinished(int damageDealt)
-	{
-		TimeLeftBar.SetVisible(false);
-		
-		switch (damageDealt)
-		{
-			case <= 0:
-				ShowDialogWithText($"You have missed MagishnShishn");
-				break;
-			default:
-				ShowDialogWithText($"You deal {damageDealt} damage to MagishnShishn");
-				break;
-		}
-		
-		Buttons.SetUiButtonsDisabled(false);
-	}
+        Buttons.Attack.Pressed += OnAttackButtonPressed;
 
-	public void OnPlayerAttackCanceled()
-	{
-		Buttons.SetUiButtonsDisabled(false);
-		Buttons.Attack.GrabFocus();
-	}
+        Buttons.Attack.GrabFocus();
+    }
 
-	public void OnItemListReceived(IReadOnlyList<ItemResource> items)
-	{
-		Buttons.Visible = false;
-		DialogWindow.Visible = true;
-		
-		DialogWindow.DisplayItems(items);
-	}
+    public void OnPlayerAttackStarted(double timerDuration)
+    {
+        TimeLeftBar.OnPlayerAttack(timerDuration);
+    }
 
-	public void OnItemSelected(ItemResource item)
-	{
-		DialogWindow.ShowText($"You have used {item.ItemName}");
-		
-		Buttons.Attack.GrabFocus();
-	}
+    public void OnPlayerAttackFinished(int damageDealt)
+    {
+        TimeLeftBar.SetVisible(false);
 
-	public void OnItemsSelectionCanceled()
-	{
-		DialogWindow.Visible = false;
-		Buttons.Visible = true;
-		
-		Buttons.Attack.GrabFocus();
-	}
-	
-	public void ShowDialogWithText(string text)
-	{
-		Buttons.Visible = false;
-		DialogWindow.Visible = true;
-		
-		DialogWindow.ShowText(text);
-	}
-	
-	private void OnDialogFinished()
-	{
-		DialogWindow.Visible = false;
-		Buttons.Visible = true;
-		
-		Buttons.Attack.GrabFocus();
-	}
+        switch (damageDealt)
+        {
+            case <= 0:
+                ShowDialogWithText("You have missed MagishnShishn");
+                break;
+            default:
+                ShowDialogWithText($"You deal {damageDealt} damage to MagishnShishn");
+                break;
+        }
 
-	//Not used for now. Might get in handy for after battle screen.
-	public async void OnEnemyDefeated()
-	{
-		await ToSignal(DialogWindow, DialogText.SignalName.DialogFinished);
-		
-		ShowDialogWithText($"You have defeated MagishnShishn.\n\nYou gained nothing ;)");
-	}
+        Buttons.SetUiButtonsDisabled(false);
+    }
+
+    public void OnPlayerAttackCanceled()
+    {
+        Buttons.SetUiButtonsDisabled(false);
+        Buttons.Attack.GrabFocus();
+    }
+
+    public void OnItemListReceived(IReadOnlyList<ItemResource> items)
+    {
+        Buttons.Visible = false;
+        DialogWindow.Visible = true;
+
+        DialogWindow.DisplayItems(items);
+    }
+
+    private void OnAttackButtonPressed()
+    {
+        Buttons.SetUiButtonsDisabled(true);
+    }
+
+    private void OnItemSelected(ItemResource item)
+    {
+        DialogWindow.ShowText($"You have used {item.ItemName}");
+
+        Buttons.Attack.GrabFocus();
+    }
+
+    private void OnItemsSelectionCanceled()
+    {
+        DialogWindow.Visible = false;
+        Buttons.Visible = true;
+
+        Buttons.Attack.GrabFocus();
+    }
+
+    private void ShowDialogWithText(string text)
+    {
+        Buttons.Visible = false;
+        DialogWindow.Visible = true;
+
+        DialogWindow.ShowText(text);
+    }
+
+    private void OnDialogFinished()
+    {
+        DialogWindow.Visible = false;
+        Buttons.Visible = true;
+
+        Buttons.Attack.GrabFocus();
+    }
+
+    // Not used for now. Might get in handy for after battle screen.
+    // private async void OnEnemyDefeated()
+    // {
+    //     await ToSignal(DialogWindow, DialogText.SignalName.DialogFinished);
+    //
+    //     ShowDialogWithText($"You have defeated MagishnShishn.\n\nYou gained nothing ;)");
+    // }
 }

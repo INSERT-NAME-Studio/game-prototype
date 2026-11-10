@@ -1,6 +1,6 @@
 using Godot;
 
-namespace GamePrototype.Scripts.UI;
+namespace GamePrototype.Scripts.UI.DialogWindowLogic;
 
 public partial class DialogText : Label
 {

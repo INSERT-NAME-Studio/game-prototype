@@ -5,7 +5,7 @@ namespace GamePrototype.Scripts.BattleLogic.EnemySelectionLogic;
 
 public partial class SpawnPoint : Marker2D
 {
-    public MagishnShishn Enemy { get; set; }
+    public MagishnShishn Enemy { get; private set; }
 
     public override void _Ready()
     {

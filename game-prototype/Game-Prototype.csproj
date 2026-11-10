@@ -20,6 +20,6 @@
     <EmbeddedResource Remove="Scenes\**" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Scripts\UI\DialogWindow\" />
+    <Folder Include="Scripts\UI\DialogWindowLogic\" />
   </ItemGroup>
 </Project>

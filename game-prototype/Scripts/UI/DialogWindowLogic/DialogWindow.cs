@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using GamePrototype.Scripts.Resources;
 using Godot;
 
-namespace GamePrototype.Scripts.UI;
+namespace GamePrototype.Scripts.UI.DialogWindowLogic;
 
 public partial class DialogWindow : MarginContainer
 {

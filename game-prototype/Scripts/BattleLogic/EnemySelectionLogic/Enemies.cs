@@ -12,13 +12,13 @@ public partial class Enemies : Node2D
 
     [Signal]
     public delegate void EnemySelectionCanceledEventHandler();
-    
+
     [Export] private SpawnPoint _spawnPointOne;
     [Export] private SpawnPoint _spawnPointTwo;
     [Export] private SpawnPoint _spawnPointThree;
-    
+
     private List<MagishnShishn> _enemies;
-    
+
     private MagishnShishn _selectedEnemy;
     private int _currentIndex;
 
@@ -38,40 +38,15 @@ public partial class Enemies : Node2D
             enemy.EnemyDefeated += OnEnemyDefeated;
         }
     }
-    
-    private void OnEnemyDefeated(MagishnShishn enemy)
-    {
-        enemy.EnemyDefeated -= OnEnemyDefeated;
-        _enemies.Remove(enemy);
-    }
 
     public void StartEnemySelection()
     {
         _currentIndex = 0;
         _selectedEnemy = _enemies[_currentIndex];
-        
-        _selecting = true;
-        
-        _selectedEnemy.GenericAnimations.Play("Focused");
-    }
 
-    private void FinishEnemySelection()
-    {
-        _selecting = false;
-        
-        _selectedEnemy.GenericAnimations.Play("RESET");
-        _selectedEnemy.GenericAnimations.Advance(0);
-        
-        HideAllEnemies();
-        EmitSignal(SignalName.EnemySelected, _selectedEnemy);
-    }
-    
-    private void HideAllEnemies()
-    {
-        foreach (var enemy in _enemies)
-        {
-            enemy.OnPlayerAttack();
-        }
+        _selecting = true;
+
+        _selectedEnemy.GenericAnimations.Play("Focused");
     }
 
     public void OnPlayerAttackFinished(int damageDealt)
@@ -82,12 +57,37 @@ public partial class Enemies : Node2D
         }
     }
 
+    private void OnEnemyDefeated(MagishnShishn enemy)
+    {
+        enemy.EnemyDefeated -= OnEnemyDefeated;
+        _enemies.Remove(enemy);
+    }
+
+    private void FinishEnemySelection()
+    {
+        _selecting = false;
+
+        _selectedEnemy.GenericAnimations.Play("RESET");
+        _selectedEnemy.GenericAnimations.Advance(0);
+
+        HideAllEnemies();
+        EmitSignal(SignalName.EnemySelected, _selectedEnemy);
+    }
+
+    private void HideAllEnemies()
+    {
+        foreach (var enemy in _enemies)
+        {
+            enemy.OnPlayerAttack();
+        }
+    }
+
     private void FocusChanged()
     {
         _selectedEnemy.GenericAnimations.Play("RESET");
-        
+
         _selectedEnemy = _enemies[_currentIndex];
-        
+
         _selectedEnemy.GenericAnimations.Play("Focused");
     }
 
@@ -101,13 +101,13 @@ public partial class Enemies : Node2D
         if (@event.IsActionPressed("ui_right"))
         {
             _currentIndex = (_currentIndex - 1 + _enemies.Count) % _enemies.Count;
-            
+
             FocusChanged();
         }
         else if (@event.IsActionPressed("ui_left"))
         {
             _currentIndex = (_currentIndex + 1 + _enemies.Count) % _enemies.Count;
-            
+
             FocusChanged();
         }
         else if (@event.IsActionPressed("ui_accept"))
@@ -118,10 +118,10 @@ public partial class Enemies : Node2D
         {
             _selecting = false;
             _selectedEnemy.GenericAnimations.Play("RESET");
-            
+
             EmitSignal(SignalName.EnemySelectionCanceled);
         }
-        
+
         GetViewport().SetInputAsHandled();
     }
 }

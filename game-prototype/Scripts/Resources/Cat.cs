@@ -7,7 +7,7 @@ namespace GamePrototype.Scripts.Resources;
 public partial class Cat : ItemResource
 {
     private static readonly Texture2D DefaultIcon = GD.Load<Texture2D>("res://Assets/AttackMark.png");
-    
+
     public Cat()
     {
         ItemIcon = DefaultIcon;
@@ -16,9 +16,9 @@ public partial class Cat : ItemResource
 
         Consumable = false;
     }
-    
+
     public override void Use()
     {
         Console.WriteLine("You pet the cat. You have recovered :3 hp");
-    }   
+    }
 }
